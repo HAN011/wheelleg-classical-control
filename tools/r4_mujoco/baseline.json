@@ -1,0 +1,22 @@
+{
+  "baseline_id": "csl-r4-classical-mujoco-1ms-climb20-20261206",
+  "parent_baseline_id": "csl-r4-classical-total-mujoco-1ms-20261205",
+  "parent_manifest_sha256": "deb6894bb15170496930c4b96eeca26e25b30c1664320fcc7b757a1d4f33a2f1",
+  "runtime": {
+    "python": "3.12.15",
+    "mujoco": "4.1.0",
+    "requirements_lock": "requirements-lock.txt"
+  },
+  "physics_dt_s": 0.001,
+  "pc_feedback_dt_s": 0.001,
+  "lqr_dt_s": 0.001,
+  "desktop_entry": "bash launch_play.sh",
+  "climb20": {
+    "config": "climb20.json",
+    "height_m": 0.20,
+    "depth_m": 0.80,
+    "width_m": 1.00,
+    "replay_entry": "evaluate_climb20.py"
+  },
+  "asset_manifest": "ASSETS.sha256"
+}

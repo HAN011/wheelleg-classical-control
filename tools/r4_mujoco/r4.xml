@@ -1,0 +1,222 @@
+<mujoco model="CSL R4 Gimbal">
+  <compiler angle="radian" autolimits="true" inertiafromgeom="false" />
+  <option timestep="0.001" integrator="implicitfast" solver="Newton" iterations="35" tolerance="1e-10" jacobian="dense" cone="elliptic" impratio="4" />
+  <default>
+    <joint damping=".002" />
+    <geom contype="2" conaffinity="1" condim="3" friction="1 .005 .0001" solref=".012 1" solimp=".9 .98 .001" />
+  </default>
+  <visual>
+    <headlight ambient=".38 .38 .38" diffuse=".65 .65 .65" specular=".18 .18 .18" />
+  </visual>
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" width="256" height="256" rgb1=".19 .22 .27" rgb2=".25 .28 .34" mark="edge" markrgb=".36 .40 .47" />
+    <material name="ground" texture="grid" texrepeat="2 2" texuniform="true" reflectance=".08" />
+    <mesh name="base_link_visual_0" file="visual_meshes/base_link.obj" scale="1 1 1" />
+    <mesh name="base_link_collision_0" file="source/assets/r4_gimbal/collisions/base_link_000.obj" />
+    <mesh name="L_link1_visual_0" file="source/assets/r4_gimbal/meshes/L_link1.STL" scale="1 1 1" />
+    <mesh name="L_link1_collision_0" file="source/assets/r4_gimbal/collisions/L_link1_000.obj" />
+    <mesh name="L_link2_visual_0" file="source/assets/r4_gimbal/meshes/L_link2.STL" scale="1 1 1" />
+    <mesh name="L_link2_collision_0" file="source/assets/r4_gimbal/collisions/L_link2_000.obj" />
+    <mesh name="L_link3_visual_0" file="source/assets/r4_gimbal/meshes/L_link3.STL" scale="1 1 1" />
+    <mesh name="LLL_link2_visual_0" file="source/assets/r4_gimbal/meshes/LLL_link2.STL" scale="1 1 1" />
+    <mesh name="LLL_link2_collision_0" file="source/assets/r4_gimbal/collisions/LLL_link2_000.obj" />
+    <mesh name="LLL_link1_visual_0" file="source/assets/r4_gimbal/meshes/LLL_link1.STL" scale="1 1 1" />
+    <mesh name="LLL_link1_collision_0" file="source/assets/r4_gimbal/collisions/LLL_link1_000.obj" />
+    <mesh name="R_link1_visual_0" file="source/assets/r4_gimbal/meshes/R_link1.STL" scale="1 1 1" />
+    <mesh name="R_link1_collision_0" file="source/assets/r4_gimbal/collisions/R_link1_000.obj" />
+    <mesh name="R_link2_visual_0" file="source/assets/r4_gimbal/meshes/R_link2.STL" scale="1 1 1" />
+    <mesh name="R_link2_collision_0" file="source/assets/r4_gimbal/collisions/R_link2_000.obj" />
+    <mesh name="R_link3_visual_0" file="source/assets/r4_gimbal/meshes/R_link3.STL" scale="1 1 1" />
+    <mesh name="RRR_link2_visual_0" file="source/assets/r4_gimbal/meshes/RRR_link2.STL" scale="1 1 1" />
+    <mesh name="RRR_link2_collision_0" file="source/assets/r4_gimbal/collisions/RRR_link2_000.obj" />
+    <mesh name="RRR_link1_visual_0" file="source/assets/r4_gimbal/meshes/RRR_link1.STL" scale="1 1 1" />
+    <mesh name="RRR_link1_collision_0" file="source/assets/r4_gimbal/collisions/RRR_link1_000.obj" />
+    <mesh name="LL_link1_visual_0" file="source/assets/r4_gimbal/meshes/LL_link1.STL" scale="1 1 1" />
+    <mesh name="LL_link1_collision_0" file="source/assets/r4_gimbal/collisions/LL_link1_000.obj" />
+    <mesh name="LL_link2_visual_0" file="source/assets/r4_gimbal/meshes/LL_link2.STL" scale="1 1 1" />
+    <mesh name="LL_link2_collision_0" file="source/assets/r4_gimbal/collisions/LL_link2_000.obj" />
+    <mesh name="LL_link3_visual_0" file="source/assets/r4_gimbal/meshes/LL_link3.STL" scale="1 1 1" />
+    <mesh name="LL_link3_collision_0" file="source/assets/r4_gimbal/collisions/LL_link3_000.obj" />
+    <mesh name="LL_link4_visual_0" file="source/assets/r4_gimbal/meshes/LL_link4.STL" scale="1 1 1" />
+    <mesh name="LL_link4_collision_0" file="source/assets/r4_gimbal/collisions/LL_link4_000.obj" />
+    <mesh name="RR_link1_visual_0" file="source/assets/r4_gimbal/meshes/RR_link1.STL" scale="1 1 1" />
+    <mesh name="RR_link1_collision_0" file="source/assets/r4_gimbal/collisions/RR_link1_000.obj" />
+    <mesh name="RR_link2_visual_0" file="source/assets/r4_gimbal/meshes/RR_link2.STL" scale="1 1 1" />
+    <mesh name="RR_link2_collision_0" file="source/assets/r4_gimbal/collisions/RR_link2_000.obj" />
+    <mesh name="RR_link3_visual_0" file="source/assets/r4_gimbal/meshes/RR_link3.STL" scale="1 1 1" />
+    <mesh name="RR_link3_collision_0" file="source/assets/r4_gimbal/collisions/RR_link3_000.obj" />
+    <mesh name="RR_link4_visual_0" file="source/assets/r4_gimbal/meshes/RR_link4.STL" scale="1 1 1" />
+    <mesh name="RR_link4_collision_0" file="source/assets/r4_gimbal/collisions/RR_link4_000.obj" />
+    <mesh name="M_link1_visual_0" file="source/assets/r4_gimbal/meshes/M_link1.STL" scale="1 1 1" />
+    <mesh name="M_link1_collision_0" file="source/assets/r4_gimbal/collisions/M_link1_000.obj" />
+    <mesh name="M_link2_visual_0" file="source/assets/r4_gimbal/meshes/M_link2.STL" scale="1 1 1" />
+    <mesh name="M_link2_collision_0" file="source/assets/r4_gimbal/collisions/M_link2_000.obj" />
+  </asset>
+  <worldbody>
+    <geom name="floor" type="plane" size="0 0 .1" material="ground" contype="1" conaffinity="2" />
+    <light pos="0 0 2" dir="0 0 -1" directional="true" />
+    <body name="base_link" pos="0 0 0.32">
+      <inertial pos="0.0034106 0.0007996799999999992 -0.046891" mass="16.904" fullinertia="0.29731 0.32743 0.53495 -2.913999999999331e-05 -0.0093959 0.001096100000000002" />
+      <freejoint name="root" />
+      <geom name="base_link_visual_0" type="mesh" mesh="base_link_visual_0" rgba="1 1 1 1" group="2" contype="0" conaffinity="0" pos="0 0 0" quat="0.7071067811865478 0 0 0.7071067811865472" />
+      <geom name="base_link_collision_0" type="mesh" group="3" pos="0 0 0" quat="0.7071067811865476 0 0 0.7071067811865475" mesh="base_link_collision_0" />
+      <body name="L_link1" pos="4.081179838522075e-17 0.1838 -0.00083697" quat="-1.295681345160553e-06 -1.301660011122996e-06 0.7087325507341157 0.7054772650670899">
+        <inertial pos="0.09503499999999999 0.0033671 -0.0074867" mass="0.161" fullinertia="7.815e-05 0.00094502 0.0010173 -2.236e-05 3.92e-06 -5.2e-07" />
+        <joint name="L_joint1" type="hinge" axis="-4.1363920675910825e-13 2.0644597142904786e-13 1" damping="0.1935683116263288" armature="0.012433329186649994" frictionloss="1.483679901461099" />
+        <geom name="L_link1_visual_0" type="mesh" mesh="L_link1_visual_0" rgba="1 1 1 1" group="2" contype="0" conaffinity="0" pos="0 0 0" quat="1 0 0 0" />
+        <geom name="L_link1_collision_0" type="mesh" group="3" pos="0 0 0" quat="1 0 0 0" mesh="L_link1_collision_0" />
+        <site name="L_rocker_P_0" pos="0.1134 -0 0" size=".001" rgba="0 0 0 0" />
+        <site name="L_spring_upper_mount_0" pos="0.0155904605531175 -0.0485585990298489 -0.00200000000000122" size=".001" rgba="0 0 0 0" />
+        <body name="L_link2" pos="0.21 0 0" quat="-0.382172694986793 -0 0 0.9240909215042271">
+          <inertial pos="0.15963 8.3884e-05 0.011927" mass="0.45" fullinertia="0.00016756 0.00490865 0.00496425 -8.423e-05 -0.00019173 3.2e-07" />
+          <joint name="L_joint2" type="hinge" axis="1.4699179373689475e-13 -4.3830434073854896e-13 1" />
+          <geom name="L_link2_visual_0" type="mesh" mesh="L_link2_visual_0" rgba="0.79216 0.81961 0.93333 1" group="2" contype="0" conaffinity="0" pos="0 0 0" quat="1 0 0 0" />
+          <geom name="L_link2_collision_0" type="mesh" group="3" pos="0 0 0" quat="1 0 0 0" mesh="L_link2_collision_0" />
+          <site name="L_upper_E_0" pos="-0.06477719999999999 -0.0171149 0" size=".001" rgba="0 0 0 0" />
+          <site name="L_pressure_lower" pos="0.050754 0.005 -0.002" size=".001" rgba="0 0 0 0" />
+          <body name="L_link3" pos="0.25 0 0.015" quat="0.7071054825112363 0 0 -0.7071080798594735">
+            <inertial pos="5.5511e-17 1.3878e-17 0.02035" mass="0.2" fullinertia="0.000301 0.000301 0.00058325 0 0 0" />
+            <joint name="L_joint3" type="hinge" axis="4.3830390705768001e-13 1.4699352846037075e-13 1" damping="0.0009341183256540816" armature="0.0037842550191660284" frictionloss="0.05332179555597231" />
+            <geom name="L_link3_visual_0" type="mesh" mesh="L_link3_visual_0" rgba="0.79216 0.81961 0.93333 1" group="2" contype="0" conaffinity="0" pos="0 0 0" quat="1 0 0 0" />
+            <site name="L_link3_center" pos="-7.202289998531342e-05 2.527423202991486e-05 0.02035000082105398" size=".001" rgba="0 0 0 0" />
+            <geom name="L_link3_collision_0" type="cylinder" group="3" pos="-7.202289998531342e-05 2.527423202991486e-05 0.02035000082105398" quat="1 0 0 0" size="0.05994805879890919 0.01250000018626451" />
+          </body>
+          <body name="LLL_link2" pos="0.050754 0.005 -0.002" quat="0.9345300762786831 0 0 -0.3558841616742148">
+            <inertial pos="0.070864 0 -0.0035025" mass="0.057" fullinertia="1.52e-06 9.672e-05 9.687e-05 0 1e-07 0" />
+            <joint name="LLL_joint2" type="hinge" axis="4.0130436950933102e-13 -2.2950478323346957e-13 1" />
+            <geom name="LLL_link2_visual_0" type="mesh" mesh="LLL_link2_visual_0" rgba="0.77647 0.75686 0.73725 1" group="2" contype="0" conaffinity="0" pos="0 0 0" quat="1 0 0 0" />
+            <geom name="LLL_link2_collision_0" type="mesh" group="3" pos="0 0 0" quat="1 0 0 0" mesh="LLL_link2_collision_0" />
+            <body name="LLL_link1" pos="0.1622723373567433 -4.930439849991711e-06 -1.229656033381662e-15" quat="1.283682771029149e-05 -4.849594559154198e-20 -2.578017959178695e-19 0.9999999999176079">
+              <inertial pos="0.042199 0 -0.0036508" mass="0.035" fullinertia="4.8e-07 3.039e-05 3.064e-05 0 -1.8e-07 0" />
+              <joint name="L_spring_slide" type="slide" axis="-0.9999999999889074 4.710080517595357e-06 -7.552587485401335e-15" range="-0.010272337431645837 0.06972766256835417" />
+              <geom name="LLL_link1_visual_0" type="mesh" mesh="LLL_link1_visual_0" rgba="0.79216 0.81961 0.93333 1" group="2" contype="0" conaffinity="0" pos="0 0 0" quat="1 0 0 0" />
+              <geom name="LLL_link1_collision_0" type="mesh" group="3" pos="0 0 0" quat="1 0 0 0" mesh="LLL_link1_collision_0" />
+              <site name="L_spring_upper_mount_1" pos="5.251399321398721e-17 -2.382246239353493e-17 9.603039105968865e-20" size=".001" rgba="0 0 0 0" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="R_link1" pos="-4.058975378029572e-17 -0.1828 0.00083241" quat="-1.295681345160553e-06 -1.301660011122996e-06 0.7087325507341157 0.7054772650670899">
+        <inertial pos="0.09503499999999999 0.0033671 0.0074867" mass="0.161" fullinertia="7.815e-05 0.00094502 0.0010173 -2.236e-05 -3.92e-06 5.2e-07" />
+        <joint name="R_joint1" type="hinge" axis="4.1363920675910825e-13 -2.0644597142904786e-13 -1" damping="0.09149373699263602" armature="0.007402999233594736" frictionloss="1.3884123832778847" />
+        <geom name="R_link1_visual_0" type="mesh" mesh="R_link1_visual_0" rgba="1 1 1 1" group="2" contype="0" conaffinity="0" pos="0 0 0" quat="1 0 0 0" />
+        <geom name="R_link1_collision_0" type="mesh" group="3" pos="0 0 0" quat="1 0 0 0" mesh="R_link1_collision_0" />
+        <site name="R_rocker_P_0" pos="0.1134 -0 0" size=".001" rgba="0 0 0 0" />
+        <site name="R_spring_upper_mount_0" pos="0.0155904605531203 -0.0485585990298485 0.0019999999999991" size=".001" rgba="0 0 0 0" />
+        <body name="R_link2" pos="0.21 0 0" quat="-0.3821597225693149 -0 0 0.9240962863499368">
+          <inertial pos="0.15963 8.3883e-05 -0.011927" mass="0.45" fullinertia="0.00016756 0.00490865 0.00496425 -8.423e-05 0.00019173 -3.2e-07" />
+          <joint name="R_jonit2" type="hinge" axis="-1.4700437048209558e-13 4.3830087129159701e-13 -1" />
+          <geom name="R_link2_visual_0" type="mesh" mesh="R_link2_visual_0" rgba="0.79216 0.81961 0.93333 1" group="2" contype="0" conaffinity="0" pos="0 0 0" quat="1 0 0 0" />
+          <geom name="R_link2_collision_0" type="mesh" group="3" pos="0 0 0" quat="1 0 0 0" mesh="R_link2_collision_0" />
+          <site name="R_upper_E_0" pos="-0.06477719999999999 -0.0171149 0" size=".001" rgba="0 0 0 0" />
+          <site name="R_pressure_lower" pos="0.0507543101617981 0.00500000000000107 0.00199999999999906" size=".001" rgba="0 0 0 0" />
+          <body name="R_link3" pos="0.249999999999996 0 -0.0150000000000006" quat="-1.615544574432587e-15 -0 0 1">
+            <inertial pos="0 0 -0.02035" mass="0.2" fullinertia="0.000301 0.000301 0.00058325 0 0 0" />
+            <joint name="R_joint3" type="hinge" axis="1.4700437048209558e-13 -4.38301304972466e-13 -1" damping="0.001793386834923771" armature="0.0038210237800490503" frictionloss="0.10380875853973569" />
+            <geom name="R_link3_visual_0" type="mesh" mesh="R_link3_visual_0" rgba="0.79216 0.81961 0.93333 1" group="2" contype="0" conaffinity="0" pos="0 0 0" quat="1 0 0 0" />
+            <site name="R_link3_center" pos="4.591234028339386e-05 -5.138851702213287e-05 -0.02035000082105398" size=".001" rgba="0 0 0 0" />
+            <geom name="R_link3_collision_0" type="cylinder" group="3" pos="4.591234028339386e-05 -5.138851702213287e-05 -0.02035000082105398" quat="1 0 0 0" size="0.0599405113607645 0.01250000018626451" />
+          </body>
+          <body name="RRR_link2" pos="0.0507543101617981 0.00500000000000107 0.00199999999999906" quat="0.9345305037529225 0 0 -0.3558830391509394">
+            <inertial pos="0.070864 3.4521e-16 0.0035025" mass="0.057" fullinertia="1.52e-06 9.672e-05 9.687e-05 0 -1e-07 0" />
+            <joint name="RRR_joint2" type="hinge" axis="-4.0131033262127969e-13 2.2949437489261371e-13 -1" />
+            <geom name="RRR_link2_visual_0" type="mesh" mesh="RRR_link2_visual_0" rgba="0.77647 0.75686 0.73725 1" group="2" contype="0" conaffinity="0" pos="0 0 0" quat="1 0 0 0" />
+            <geom name="RRR_link2_collision_0" type="mesh" group="3" pos="0 0 0" quat="1 0 0 0" mesh="RRR_link2_collision_0" />
+            <body name="RRR_link1" pos="0.1622710531571004 -7.44814366432367e-15 5.328720005379266e-17" quat="7.273661547324616e-16 -2.519923018081567e-20 -3.269282478605582e-19 1">
+              <inertial pos="0.0421986 0 0.00365083" mass="0.035" fullinertia="4.8e-07 3.039e-05 3.064e-05 0 1.8e-07 0" />
+              <joint name="R_spring_slide" type="slide" axis="-0.9999999999999998 4.494134895499137e-14 2.249046116714355e-16" range="-0.01027105315710046 0.06972894684289954" />
+              <geom name="RRR_link1_visual_0" type="mesh" mesh="RRR_link1_visual_0" rgba="0.79216 0.81961 0.93333 1" group="2" contype="0" conaffinity="0" pos="0 0 0" quat="1 0 0 0" />
+              <geom name="RRR_link1_collision_0" type="mesh" group="3" pos="0 0 0" quat="1 0 0 0" mesh="RRR_link1_collision_0" />
+              <site name="R_spring_upper_mount_1" pos="-1.012374654553614e-16 -8.169076945100924e-18 6.351900240183374e-20" size=".001" rgba="0 0 0 0" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="LL_link1" pos="4.329869796038111e-17 0.195 -0.00088797" quat="0.6934674708886128 -0.6966413436679267 0.1302956490657544 0.1296794083362131">
+        <inertial pos="0.051943 5.5511e-17 -0.0053948" mass="0.0408" fullinertia="1.403e-05 9.367e-05 0.00010703 0 -9.2e-07 0" />
+        <joint name="LL_joint1" type="hinge" axis="-2.1453273895534562e-05 4.2014280623879109e-05 0.99999999888727875" damping="0.4320225157420394" armature="0.012433329186649994" frictionloss="1.0815807463341653" />
+        <geom name="LL_link1_visual_0" type="mesh" mesh="LL_link1_visual_0" rgba="1 1 1 1" group="2" contype="0" conaffinity="0" pos="0 0 0" quat="1 0 0 0" />
+        <geom name="LL_link1_collision_0" type="mesh" group="3" pos="0 0 0" quat="1 0 0 0" mesh="LL_link1_collision_0" />
+        <body name="LL_link2" pos="0.1134 0 0" quat="0.3821597225693149 0 0 0.9240962863499368">
+          <inertial pos="0.0675 -0.0031995 -0.014" mass="0.08357" fullinertia="3.08e-06 0.00015668 0.00015887 0 0 0" />
+          <joint name="LL_joint2" type="hinge" axis="4.4861828346826884e-05 -1.4589691379831606e-05 0.99999999888727875" />
+          <geom name="LL_link2_visual_0" type="mesh" mesh="LL_link2_visual_0" rgba="0.79216 0.81961 0.93333 1" group="2" contype="0" conaffinity="0" pos="0 0 0" quat="1 0 0 0" />
+          <geom name="LL_link2_collision_0" type="mesh" group="3" pos="0 0 0" quat="1 0 0 0" mesh="LL_link2_collision_0" />
+          <body name="LL_link3" pos="0.135 0 0" quat="0.8008325120327978 0 0 0.5988883766372818">
+            <inertial pos="0.098135 -0.0046868 -0.0072399" mass="0.0406" fullinertia="2.84e-06 0.0001716 0.00017401 -1e-06 2e-08 0" />
+            <joint name="LL_joint3" type="hinge" axis="-1.3138150857941802e-06 -4.7156299972530777e-05 0.99999999888727875" />
+            <geom name="LL_link3_visual_0" type="mesh" mesh="LL_link3_visual_0" rgba="1 1 1 1" group="2" contype="0" conaffinity="0" pos="0 0 0" quat="1 0 0 0" />
+            <geom name="LL_link3_collision_0" type="mesh" group="3" pos="0 0 0" quat="1 0 0 0" mesh="LL_link3_collision_0" />
+            <site name="L_rocker_P_1" pos="0.1345070446262224 -0.01152297065366723 -0.01120410632267649" size=".001" rgba="0 0 0 0" />
+            <body name="LL_link4" pos="0.200508940199321 0 0" quat="0.9069278324879407 0 0 -0.4212860152660253">
+              <inertial pos="0.048484 0.0014817 -0.0152" mass="0.064" fullinertia="1.97e-06 6.311e-05 6.439999999999999e-05 1e-07 0 0" />
+              <joint name="LL_link4" type="hinge" axis="3.5187123859800997e-05 -3.1421474371103389e-05 0.99999999888727864" />
+              <geom name="LL_link4_visual_0" type="mesh" mesh="LL_link4_visual_0" rgba="0.79216 0.81961 0.93333 1" group="2" contype="0" conaffinity="0" pos="0 0 0" quat="1 0 0 0" />
+              <geom name="LL_link4_collision_0" type="mesh" group="3" pos="0 0 0" quat="1 0 0 0" mesh="LL_link4_collision_0" />
+              <site name="L_upper_E_1" pos="0.09659793751092523 1.139320194459115e-06 -0.0112068751955674" size=".001" rgba="0 0 0 0" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="RR_link1" pos="-4.307665335545608e-17 -0.194 0.00088342" quat="0.6934674708886128 -0.6966413436679267 0.1302956490657544 0.1296794083362131">
+        <inertial pos="0.051943 1.3184e-16 0.0046052" mass="0.0408" fullinertia="1.403e-05 9.367e-05 0.00010703 0 -9.2e-07 0" />
+        <joint name="RR_joint1" type="hinge" axis="2.1453273895534562e-05 -4.2014280623879109e-05 -0.99999999888727875" damping="0.27704158470715046" armature="0.007402999233594736" frictionloss="0.9981246103955792" />
+        <geom name="RR_link1_visual_0" type="mesh" mesh="RR_link1_visual_0" rgba="1 1 1 1" group="2" contype="0" conaffinity="0" pos="0 0 0" quat="1 0 0 0" />
+        <geom name="RR_link1_collision_0" type="mesh" group="3" pos="0 0 0" quat="1 0 0 0" mesh="RR_link1_collision_0" />
+        <body name="RR_link2" pos="0.1134 0 0" quat="0.3821597225693101 0 0 0.9240962863499387">
+          <inertial pos="0.0675 -0.0031995 0.014" mass="0.08357" fullinertia="3.08e-06 0.00015668 0.00015887 0 0 0" />
+          <joint name="RR_joint2" type="hinge" axis="-4.4861828346826884e-05 1.4589691379832473e-05 -0.99999999888727875" />
+          <geom name="RR_link2_visual_0" type="mesh" mesh="RR_link2_visual_0" rgba="0.79216 0.81961 0.93333 1" group="2" contype="0" conaffinity="0" pos="0 0 0" quat="1 0 0 0" />
+          <geom name="RR_link2_collision_0" type="mesh" group="3" pos="0 0 0" quat="1 0 0 0" mesh="RR_link2_collision_0" />
+          <body name="RR_link3" pos="0.135 0 0" quat="0.8008325120328009 0 0 0.5988883766372777">
+            <inertial pos="0.098135 -0.0046868 0.0071601" mass="0.0406" fullinertia="2.84e-06 0.0001716 0.00017401 -1e-06 2e-08 0" />
+            <joint name="RR_joint3" type="hinge" axis="1.3138150857928792e-06 4.7156299972530343e-05 -0.99999999888727875" />
+            <geom name="RR_link3_visual_0" type="mesh" mesh="RR_link3_visual_0" rgba="1 1 1 1" group="2" contype="0" conaffinity="0" pos="0 0 0" quat="1 0 0 0" />
+            <geom name="RR_link3_collision_0" type="mesh" group="3" pos="0 0 0" quat="1 0 0 0" mesh="RR_link3_collision_0" />
+            <site name="R_rocker_P_1" pos="0.1345078126204317 -0.01152324616728981 0.01119612593894032" size=".001" rgba="0 0 0 0" />
+            <body name="RR_link4" pos="0.200508940199321 0 0" quat="0.9069278324879416 0 0 -0.4212860152660234">
+              <inertial pos="0.048484 0.0014817 0.0152" mass="0.064" fullinertia="1.97e-06 6.311e-05 6.439999999999999e-05 1e-07 0 0" />
+              <joint name="RR_joint4" type="hinge" axis="-3.5187123859801376e-05 3.1421474371102522e-05 -0.99999999888727875" />
+              <geom name="RR_link4_visual_0" type="mesh" mesh="RR_link4_visual_0" rgba="0.79216 0.81961 0.93333 1" group="2" contype="0" conaffinity="0" pos="0 0 0" quat="1 0 0 0" />
+              <geom name="RR_link4_collision_0" type="mesh" group="3" pos="0 0 0" quat="1 0 0 0" mesh="RR_link4_collision_0" />
+              <site name="R_upper_E_1" pos="0.09660026815096222 6.00424927957171e-07 0.0111933569790912" size=".001" rgba="0 0 0 0" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="M_link1" pos="1.934275615464922e-19 0.000871120294103966 0.081496878157591" quat="-0.4994015763906173 0.5020808789516374 0.5001927817054909 0.4983172058231993">
+        <inertial pos="0.080994 -0.074762 0.068151" mass="1.0263" fullinertia="0.0044845 0.0046722 0.0061263 0.00053407 -0.0008754 0.00057124" />
+        <joint name="M_joint1" type="hinge" axis="0.999995576798577 -0.00297428607600303 0" />
+        <geom name="M_link1_visual_0" type="mesh" mesh="M_link1_visual_0" rgba="1 1 1 1" group="2" contype="0" conaffinity="0" pos="0 0 0" quat="1 0 0 0" />
+        <geom name="M_link1_collision_0" type="mesh" group="3" pos="0 0 0" quat="1 0 0 0" mesh="M_link1_collision_0" />
+        <body name="M_link2" pos="0.09700042905243569 0 0" quat="0.7081575138021413 0.0002813464823844423 -0.000282184536000851 0.7060543724541436">
+          <inertial pos="0.066232 -0.017753 -6.6e-06" mass="1.2475" fullinertia="0.0017133 0.0037117 0.0034125 -0.00019092 1.66e-06 2.6e-07" />
+          <joint name="M_joint2" type="hinge" axis="0 0 -1" />
+          <geom name="M_link2_visual_0" type="mesh" mesh="M_link2_visual_0" rgba="1 1 1 1" group="2" contype="0" conaffinity="0" pos="0 0 0" quat="1 0 0 0" />
+          <geom name="M_link2_collision_0" type="mesh" group="3" pos="0 0 0" quat="1 0 0 0" mesh="M_link2_collision_0" />
+        </body>
+      </body>
+    </body>
+    <body name="step_platform" mocap="true" pos="0 0 -10">
+      <geom name="step" type="box" size="0.875 0.625 0.01" rgba=".58 .46 .29 1" contype="1" conaffinity="2" />
+    </body>
+  </worldbody>
+  <equality>
+    <connect name="L_rocker_P" site1="L_rocker_P_0" site2="L_rocker_P_1" solref=".005 1" solimp=".97 .999 .002" />
+    <connect name="L_upper_E" site1="L_upper_E_0" site2="L_upper_E_1" solref=".005 1" solimp=".97 .999 .002" />
+    <connect name="R_rocker_P" site1="R_rocker_P_0" site2="R_rocker_P_1" solref=".005 1" solimp=".97 .999 .002" />
+    <connect name="R_upper_E" site1="R_upper_E_0" site2="R_upper_E_1" solref=".005 1" solimp=".97 .999 .002" />
+    <connect name="L_spring_upper_mount" site1="L_spring_upper_mount_0" site2="L_spring_upper_mount_1" solref=".005 1" solimp=".97 .999 .002" />
+    <connect name="R_spring_upper_mount" site1="R_spring_upper_mount_0" site2="R_spring_upper_mount_1" solref=".005 1" solimp=".97 .999 .002" />
+  </equality>
+  <actuator>
+    <motor name="L_joint1" joint="L_joint1" />
+    <motor name="LL_joint1" joint="LL_joint1" />
+    <motor name="L_joint3" joint="L_joint3" />
+    <motor name="R_joint1" joint="R_joint1" />
+    <motor name="RR_joint1" joint="RR_joint1" />
+    <motor name="R_joint3" joint="R_joint3" />
+    <motor name="M_joint1" joint="M_joint1" />
+    <motor name="M_joint2" joint="M_joint2" />
+  </actuator>
+</mujoco>

@@ -1,0 +1,3224 @@
+{
+  "model_kind": "gimbal_oldtree_adapter_v1",
+  "coordinate_schema": "gimbal_training_root_aligned_v1",
+  "control_frame": "Xforward_Yleft_Zup",
+  "source_urdf_sha256": "da8136d5654de4e2b718e8213ba436159720f0b9adc462df1a0756cd7854f037",
+  "adapted_urdf_sha256": "e3b36db6312e0f8867012472dd5f34538dbeac590bfe1a0de8a054ae11f4d9e7",
+  "rigid_body_names": [
+    "base_link",
+    "L_link1",
+    "L_link2",
+    "L_link3",
+    "LLL_link2",
+    "LLL_link1",
+    "R_link1",
+    "R_link2",
+    "R_link3",
+    "RRR_link2",
+    "RRR_link1",
+    "LL_link1",
+    "LL_link2",
+    "LL_link3",
+    "LL_link4",
+    "RR_link1",
+    "RR_link2",
+    "RR_link3",
+    "RR_link4",
+    "M_link1",
+    "M_link2"
+  ],
+  "tree_joint_names": [
+    "L_joint1",
+    "L_joint2",
+    "L_joint3",
+    "LLL_joint2",
+    "R_joint1",
+    "R_jonit2",
+    "R_joint3",
+    "RRR_joint2",
+    "LL_joint1",
+    "LL_joint2",
+    "LL_joint3",
+    "LL_link4",
+    "RR_joint1",
+    "RR_joint2",
+    "RR_joint3",
+    "RR_joint4",
+    "M_joint1",
+    "M_joint2",
+    "L_spring_slide",
+    "R_spring_slide"
+  ],
+  "spring_joint_names": [
+    "L_spring_slide",
+    "R_spring_slide"
+  ],
+  "control_joint_names": [
+    "L_joint1",
+    "LL_joint1",
+    "L_joint3",
+    "R_joint1",
+    "RR_joint1",
+    "R_joint3"
+  ],
+  "nominal_joint_pos": {
+    "L_joint1": -0.42,
+    "L_joint2": 0.4,
+    "L_joint3": 0.0,
+    "LLL_joint2": -0.458410854392117,
+    "R_joint1": 0.42,
+    "R_jonit2": -0.4,
+    "R_joint3": 0.0,
+    "RRR_joint2": 0.45841491370880216,
+    "LL_joint1": 0.13737813111770503,
+    "LL_joint2": -0.4000019772324118,
+    "LL_joint3": 0.2426256575371954,
+    "LL_link4": -0.4000092260898478,
+    "RR_joint1": -0.13738154187880267,
+    "RR_joint2": 0.4000047807233785,
+    "RR_joint3": -0.242627849307555,
+    "RR_joint4": 0.40000619010225824,
+    "M_joint1": 0.0,
+    "M_joint2": 0.0,
+    "L_spring_slide": 0.017636841710613797,
+    "R_spring_slide": 0.0176366360764865
+  },
+  "nominal_base_height_m": 0.32,
+  "bodies": [
+    {
+      "name": "base_link",
+      "component": "base_link",
+      "mass": 16.904,
+      "com": [
+        0.0034106,
+        0.0007996799999999992,
+        -0.046891
+      ],
+      "inertia": [
+        [
+          0.29731,
+          -2.913999999999331e-05,
+          -0.0093959
+        ],
+        [
+          -2.913999999999331e-05,
+          0.32743,
+          0.001096100000000002
+        ],
+        [
+          -0.0093959,
+          0.001096100000000002,
+          0.53495
+        ]
+      ],
+      "mesh": "meshes/base_link.STL",
+      "mesh_origin": [
+        [
+          2.220446049250313e-16,
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          2.220446049250313e-16,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "color": [
+        0.65,
+        0.68,
+        0.72
+      ],
+      "collisions": [
+        {
+          "type": "mesh",
+          "file": "collisions/base_link_000.obj",
+          "origin": [
+            [
+              2.220446049250313e-16,
+              -1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.220446049250313e-16,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "approximation": "orientedBoundingBox_fallback",
+          "source_faces": 471648,
+          "hull_vertices": 8
+        }
+      ],
+      "inertia_source": "new_URDF_CAD_inertial_tensor",
+      "inertia_eigenvalues_kg_m2": [
+        0.2969390737694911,
+        0.327424224413074,
+        0.5353267018174351
+      ]
+    },
+    {
+      "name": "L_link1",
+      "component": "L_link1",
+      "mass": 0.161,
+      "com": [
+        0.095035,
+        0.0033671,
+        -0.0074867
+      ],
+      "inertia": [
+        [
+          7.815e-05,
+          -2.236e-05,
+          3.92e-06
+        ],
+        [
+          -2.236e-05,
+          0.00094502,
+          -5.2e-07
+        ],
+        [
+          3.92e-06,
+          -5.2e-07,
+          0.0010173
+        ]
+      ],
+      "mesh": "meshes/L_link1.STL",
+      "mesh_origin": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "color": [
+        0.65,
+        0.68,
+        0.72
+      ],
+      "collisions": [
+        {
+          "type": "mesh",
+          "file": "collisions/L_link1_000.obj",
+          "origin": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "approximation": "convexHull",
+          "source_faces": 3628,
+          "hull_vertices": 59
+        }
+      ],
+      "inertia_source": "new_URDF_CAD_inertial_tensor",
+      "inertia_eigenvalues_kg_m2": [
+        7.755740123301219e-05,
+        0.0009455909957120017,
+        0.0010173216030549867
+      ]
+    },
+    {
+      "name": "L_link2",
+      "component": "L_link2",
+      "mass": 0.45,
+      "com": [
+        0.15963,
+        8.3884e-05,
+        0.011927
+      ],
+      "inertia": [
+        [
+          0.00016756,
+          -8.423e-05,
+          -0.00019173
+        ],
+        [
+          -8.423e-05,
+          0.00490865,
+          3.2e-07
+        ],
+        [
+          -0.00019173,
+          3.2e-07,
+          0.00496425
+        ]
+      ],
+      "mesh": "meshes/L_link2.STL",
+      "mesh_origin": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "color": [
+        0.65,
+        0.68,
+        0.72
+      ],
+      "collisions": [
+        {
+          "type": "mesh",
+          "file": "collisions/L_link2_000.obj",
+          "origin": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "approximation": "convexHull",
+          "source_faces": 37026,
+          "hull_vertices": 153
+        }
+      ],
+      "inertia_source": "new_URDF_CAD_inertial_tensor",
+      "inertia_eigenvalues_kg_m2": [
+        0.00015841778499871756,
+        0.004909922467157585,
+        0.004972119747843699
+      ]
+    },
+    {
+      "name": "L_link3",
+      "component": "L_link3",
+      "mass": 0.2,
+      "com": [
+        5.5511e-17,
+        1.3878e-17,
+        0.02035
+      ],
+      "inertia": [
+        [
+          0.000301,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.000301,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.00058325
+        ]
+      ],
+      "mesh": "meshes/L_link3.STL",
+      "mesh_origin": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "color": [
+        0.65,
+        0.68,
+        0.72
+      ],
+      "collisions": [
+        {
+          "type": "cylinder",
+          "radius": 0.05994805879890919,
+          "length": 0.02500000037252903,
+          "origin": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              -7.202289998531342e-05
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              2.5274232029914856e-05
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.020350000821053982
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "source": "new URDF wheel mesh bounds; axle=local Z"
+        }
+      ],
+      "inertia_source": "new_URDF_CAD_inertial_tensor",
+      "inertia_eigenvalues_kg_m2": [
+        0.000301,
+        0.000301,
+        0.00058325
+      ]
+    },
+    {
+      "name": "LLL_link2",
+      "component": "LLL_link2",
+      "mass": 0.057,
+      "com": [
+        0.070864,
+        0.0,
+        -0.0035025
+      ],
+      "inertia": [
+        [
+          1.52e-06,
+          0.0,
+          1e-07
+        ],
+        [
+          0.0,
+          9.672e-05,
+          0.0
+        ],
+        [
+          1e-07,
+          0.0,
+          9.687e-05
+        ]
+      ],
+      "mesh": "meshes/LLL_link2.STL",
+      "mesh_origin": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "color": [
+        0.65,
+        0.68,
+        0.72
+      ],
+      "collisions": [
+        {
+          "type": "mesh",
+          "file": "collisions/LLL_link2_000.obj",
+          "origin": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "approximation": "convexHull",
+          "source_faces": 1510,
+          "hull_vertices": 98
+        }
+      ],
+      "inertia_source": "new_URDF_CAD_inertial_tensor",
+      "inertia_eigenvalues_kg_m2": [
+        1.5198951233455596e-06,
+        9.672e-05,
+        9.687010487665444e-05
+      ]
+    },
+    {
+      "name": "LLL_link1",
+      "component": "LLL_link1",
+      "mass": 0.035,
+      "com": [
+        0.042199,
+        0.0,
+        -0.0036508
+      ],
+      "inertia": [
+        [
+          4.8e-07,
+          0.0,
+          -1.8e-07
+        ],
+        [
+          0.0,
+          3.039e-05,
+          0.0
+        ],
+        [
+          -1.8e-07,
+          0.0,
+          3.064e-05
+        ]
+      ],
+      "mesh": "meshes/LLL_link1.STL",
+      "mesh_origin": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "color": [
+        0.65,
+        0.68,
+        0.72
+      ],
+      "collisions": [
+        {
+          "type": "mesh",
+          "file": "collisions/LLL_link1_000.obj",
+          "origin": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "approximation": "convexHull",
+          "source_faces": 618,
+          "hull_vertices": 74
+        }
+      ],
+      "inertia_source": "new_URDF_CAD_inertial_tensor",
+      "inertia_eigenvalues_kg_m2": [
+        4.789257677047421e-07,
+        3.039e-05,
+        3.064107423229526e-05
+      ]
+    },
+    {
+      "name": "R_link1",
+      "component": "R_link1",
+      "mass": 0.161,
+      "com": [
+        0.095035,
+        0.0033671,
+        0.0074867
+      ],
+      "inertia": [
+        [
+          7.815e-05,
+          -2.236e-05,
+          -3.92e-06
+        ],
+        [
+          -2.236e-05,
+          0.00094502,
+          5.2e-07
+        ],
+        [
+          -3.92e-06,
+          5.2e-07,
+          0.0010173
+        ]
+      ],
+      "mesh": "meshes/R_link1.STL",
+      "mesh_origin": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "color": [
+        0.65,
+        0.68,
+        0.72
+      ],
+      "collisions": [
+        {
+          "type": "mesh",
+          "file": "collisions/R_link1_000.obj",
+          "origin": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "approximation": "convexHull",
+          "source_faces": 3574,
+          "hull_vertices": 57
+        }
+      ],
+      "inertia_source": "new_URDF_CAD_inertial_tensor",
+      "inertia_eigenvalues_kg_m2": [
+        7.755740123301219e-05,
+        0.0009455909957120017,
+        0.0010173216030549867
+      ]
+    },
+    {
+      "name": "R_link2",
+      "component": "R_link2",
+      "mass": 0.45,
+      "com": [
+        0.15963,
+        8.3883e-05,
+        -0.011927
+      ],
+      "inertia": [
+        [
+          0.00016756,
+          -8.423e-05,
+          0.00019173
+        ],
+        [
+          -8.423e-05,
+          0.00490865,
+          -3.2e-07
+        ],
+        [
+          0.00019173,
+          -3.2e-07,
+          0.00496425
+        ]
+      ],
+      "mesh": "meshes/R_link2.STL",
+      "mesh_origin": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "color": [
+        0.65,
+        0.68,
+        0.72
+      ],
+      "collisions": [
+        {
+          "type": "mesh",
+          "file": "collisions/R_link2_000.obj",
+          "origin": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "approximation": "convexHull",
+          "source_faces": 37008,
+          "hull_vertices": 159
+        }
+      ],
+      "inertia_source": "new_URDF_CAD_inertial_tensor",
+      "inertia_eigenvalues_kg_m2": [
+        0.00015841778499871756,
+        0.004909922467157585,
+        0.004972119747843699
+      ]
+    },
+    {
+      "name": "R_link3",
+      "component": "R_link3",
+      "mass": 0.2,
+      "com": [
+        0.0,
+        0.0,
+        -0.02035
+      ],
+      "inertia": [
+        [
+          0.000301,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.000301,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.00058325
+        ]
+      ],
+      "mesh": "meshes/R_link3.STL",
+      "mesh_origin": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "color": [
+        0.65,
+        0.68,
+        0.72
+      ],
+      "collisions": [
+        {
+          "type": "cylinder",
+          "radius": 0.059940511360764503,
+          "length": 0.02500000037252903,
+          "origin": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              4.591234028339386e-05
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              -5.1388517022132874e-05
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              -0.020350000821053982
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "source": "new URDF wheel mesh bounds; axle=local Z"
+        }
+      ],
+      "inertia_source": "new_URDF_CAD_inertial_tensor",
+      "inertia_eigenvalues_kg_m2": [
+        0.000301,
+        0.000301,
+        0.00058325
+      ]
+    },
+    {
+      "name": "RRR_link2",
+      "component": "RRR_link2",
+      "mass": 0.057,
+      "com": [
+        0.070864,
+        3.4521e-16,
+        0.0035025
+      ],
+      "inertia": [
+        [
+          1.52e-06,
+          0.0,
+          -1e-07
+        ],
+        [
+          0.0,
+          9.672e-05,
+          0.0
+        ],
+        [
+          -1e-07,
+          0.0,
+          9.687e-05
+        ]
+      ],
+      "mesh": "meshes/RRR_link2.STL",
+      "mesh_origin": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "color": [
+        0.65,
+        0.68,
+        0.72
+      ],
+      "collisions": [
+        {
+          "type": "mesh",
+          "file": "collisions/RRR_link2_000.obj",
+          "origin": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "approximation": "convexHull",
+          "source_faces": 1510,
+          "hull_vertices": 98
+        }
+      ],
+      "inertia_source": "new_URDF_CAD_inertial_tensor",
+      "inertia_eigenvalues_kg_m2": [
+        1.5198951233455596e-06,
+        9.672e-05,
+        9.687010487665444e-05
+      ]
+    },
+    {
+      "name": "RRR_link1",
+      "component": "RRR_link1",
+      "mass": 0.035,
+      "com": [
+        0.0421986,
+        0.0,
+        0.00365083
+      ],
+      "inertia": [
+        [
+          4.8e-07,
+          0.0,
+          1.8e-07
+        ],
+        [
+          0.0,
+          3.039e-05,
+          0.0
+        ],
+        [
+          1.8e-07,
+          0.0,
+          3.064e-05
+        ]
+      ],
+      "mesh": "meshes/RRR_link1.STL",
+      "mesh_origin": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "color": [
+        0.65,
+        0.68,
+        0.72
+      ],
+      "collisions": [
+        {
+          "type": "mesh",
+          "file": "collisions/RRR_link1_000.obj",
+          "origin": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "approximation": "convexHull",
+          "source_faces": 618,
+          "hull_vertices": 73
+        }
+      ],
+      "inertia_source": "new_URDF_CAD_inertial_tensor",
+      "inertia_eigenvalues_kg_m2": [
+        4.789257677047421e-07,
+        3.039e-05,
+        3.064107423229526e-05
+      ]
+    },
+    {
+      "name": "LL_link1",
+      "component": "LL_link1",
+      "mass": 0.0408,
+      "com": [
+        0.051943,
+        5.5511e-17,
+        -0.0053948
+      ],
+      "inertia": [
+        [
+          1.403e-05,
+          0.0,
+          -9.2e-07
+        ],
+        [
+          0.0,
+          9.367e-05,
+          0.0
+        ],
+        [
+          -9.2e-07,
+          0.0,
+          0.00010703
+        ]
+      ],
+      "mesh": "meshes/LL_link1.STL",
+      "mesh_origin": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "color": [
+        0.65,
+        0.68,
+        0.72
+      ],
+      "collisions": [
+        {
+          "type": "mesh",
+          "file": "collisions/LL_link1_000.obj",
+          "origin": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "approximation": "convexHull",
+          "source_faces": 2410,
+          "hull_vertices": 65
+        }
+      ],
+      "inertia_source": "new_URDF_CAD_inertial_tensor",
+      "inertia_eigenvalues_kg_m2": [
+        1.4020899815197457e-05,
+        9.366999999999998e-05,
+        0.00010703910018480251
+      ]
+    },
+    {
+      "name": "LL_link2",
+      "component": "LL_link2",
+      "mass": 0.08357,
+      "com": [
+        0.0675,
+        -0.0031995,
+        -0.014
+      ],
+      "inertia": [
+        [
+          3.08e-06,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.00015668,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.00015887
+        ]
+      ],
+      "mesh": "meshes/LL_link2.STL",
+      "mesh_origin": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "color": [
+        0.65,
+        0.68,
+        0.72
+      ],
+      "collisions": [
+        {
+          "type": "mesh",
+          "file": "collisions/LL_link2_000.obj",
+          "origin": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "approximation": "convexHull",
+          "source_faces": 236,
+          "hull_vertices": 40
+        }
+      ],
+      "inertia_source": "new_URDF_CAD_inertial_tensor",
+      "inertia_eigenvalues_kg_m2": [
+        3.08e-06,
+        0.00015668,
+        0.00015887
+      ]
+    },
+    {
+      "name": "LL_link3",
+      "component": "LL_link3",
+      "mass": 0.0406,
+      "com": [
+        0.098135,
+        -0.0046868,
+        -0.0072399
+      ],
+      "inertia": [
+        [
+          2.84e-06,
+          -1e-06,
+          2e-08
+        ],
+        [
+          -1e-06,
+          0.0001716,
+          0.0
+        ],
+        [
+          2e-08,
+          0.0,
+          0.00017401
+        ]
+      ],
+      "mesh": "meshes/LL_link3.STL",
+      "mesh_origin": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "color": [
+        0.65,
+        0.68,
+        0.72
+      ],
+      "collisions": [
+        {
+          "type": "mesh",
+          "file": "collisions/LL_link3_000.obj",
+          "origin": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "approximation": "convexHull",
+          "source_faces": 528,
+          "hull_vertices": 36
+        }
+      ],
+      "inertia_source": "new_URDF_CAD_inertial_tensor",
+      "inertia_eigenvalues_kg_m2": [
+        2.834072296570875e-06,
+        0.00017160592536089256,
+        0.00017401000234253662
+      ]
+    },
+    {
+      "name": "LL_link4",
+      "component": "LL_link4",
+      "mass": 0.064,
+      "com": [
+        0.048484,
+        0.0014817,
+        -0.0152
+      ],
+      "inertia": [
+        [
+          1.97e-06,
+          1e-07,
+          0.0
+        ],
+        [
+          1e-07,
+          6.311e-05,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          6.44e-05
+        ]
+      ],
+      "mesh": "meshes/LL_link4.STL",
+      "mesh_origin": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "color": [
+        0.65,
+        0.68,
+        0.72
+      ],
+      "collisions": [
+        {
+          "type": "mesh",
+          "file": "collisions/LL_link4_000.obj",
+          "origin": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "approximation": "convexHull",
+          "source_faces": 324,
+          "hull_vertices": 44
+        }
+      ],
+      "inertia_source": "new_URDF_CAD_inertial_tensor",
+      "inertia_eigenvalues_kg_m2": [
+        1.969836441392729e-06,
+        6.311016355860726e-05,
+        6.44e-05
+      ]
+    },
+    {
+      "name": "RR_link1",
+      "component": "RR_link1",
+      "mass": 0.0408,
+      "com": [
+        0.051943,
+        1.3184e-16,
+        0.0046052
+      ],
+      "inertia": [
+        [
+          1.403e-05,
+          0.0,
+          -9.2e-07
+        ],
+        [
+          0.0,
+          9.367e-05,
+          0.0
+        ],
+        [
+          -9.2e-07,
+          0.0,
+          0.00010703
+        ]
+      ],
+      "mesh": "meshes/RR_link1.STL",
+      "mesh_origin": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "color": [
+        0.65,
+        0.68,
+        0.72
+      ],
+      "collisions": [
+        {
+          "type": "mesh",
+          "file": "collisions/RR_link1_000.obj",
+          "origin": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "approximation": "convexHull",
+          "source_faces": 2410,
+          "hull_vertices": 63
+        }
+      ],
+      "inertia_source": "new_URDF_CAD_inertial_tensor",
+      "inertia_eigenvalues_kg_m2": [
+        1.4020899815197457e-05,
+        9.366999999999998e-05,
+        0.00010703910018480251
+      ]
+    },
+    {
+      "name": "RR_link2",
+      "component": "RR_link2",
+      "mass": 0.08357,
+      "com": [
+        0.0675,
+        -0.0031995,
+        0.014
+      ],
+      "inertia": [
+        [
+          3.08e-06,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.00015668,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.00015887
+        ]
+      ],
+      "mesh": "meshes/RR_link2.STL",
+      "mesh_origin": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "color": [
+        0.65,
+        0.68,
+        0.72
+      ],
+      "collisions": [
+        {
+          "type": "mesh",
+          "file": "collisions/RR_link2_000.obj",
+          "origin": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "approximation": "convexHull",
+          "source_faces": 236,
+          "hull_vertices": 40
+        }
+      ],
+      "inertia_source": "new_URDF_CAD_inertial_tensor",
+      "inertia_eigenvalues_kg_m2": [
+        3.08e-06,
+        0.00015668,
+        0.00015887
+      ]
+    },
+    {
+      "name": "RR_link3",
+      "component": "RR_link3",
+      "mass": 0.0406,
+      "com": [
+        0.098135,
+        -0.0046868,
+        0.0071601
+      ],
+      "inertia": [
+        [
+          2.84e-06,
+          -1e-06,
+          2e-08
+        ],
+        [
+          -1e-06,
+          0.0001716,
+          0.0
+        ],
+        [
+          2e-08,
+          0.0,
+          0.00017401
+        ]
+      ],
+      "mesh": "meshes/RR_link3.STL",
+      "mesh_origin": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "color": [
+        0.65,
+        0.68,
+        0.72
+      ],
+      "collisions": [
+        {
+          "type": "mesh",
+          "file": "collisions/RR_link3_000.obj",
+          "origin": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "approximation": "convexHull",
+          "source_faces": 528,
+          "hull_vertices": 36
+        }
+      ],
+      "inertia_source": "new_URDF_CAD_inertial_tensor",
+      "inertia_eigenvalues_kg_m2": [
+        2.834072296570875e-06,
+        0.00017160592536089256,
+        0.00017401000234253662
+      ]
+    },
+    {
+      "name": "RR_link4",
+      "component": "RR_link4",
+      "mass": 0.064,
+      "com": [
+        0.048484,
+        0.0014817,
+        0.0152
+      ],
+      "inertia": [
+        [
+          1.97e-06,
+          1e-07,
+          0.0
+        ],
+        [
+          1e-07,
+          6.311e-05,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          6.44e-05
+        ]
+      ],
+      "mesh": "meshes/RR_link4.STL",
+      "mesh_origin": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "color": [
+        0.65,
+        0.68,
+        0.72
+      ],
+      "collisions": [
+        {
+          "type": "mesh",
+          "file": "collisions/RR_link4_000.obj",
+          "origin": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "approximation": "convexHull",
+          "source_faces": 324,
+          "hull_vertices": 44
+        }
+      ],
+      "inertia_source": "new_URDF_CAD_inertial_tensor",
+      "inertia_eigenvalues_kg_m2": [
+        1.969836441392729e-06,
+        6.311016355860726e-05,
+        6.44e-05
+      ]
+    },
+    {
+      "name": "M_link1",
+      "component": "M_link1",
+      "mass": 1.0263,
+      "com": [
+        0.080994,
+        -0.074762,
+        0.068151
+      ],
+      "inertia": [
+        [
+          0.0044845,
+          0.00053407,
+          -0.0008754
+        ],
+        [
+          0.00053407,
+          0.0046722,
+          0.00057124
+        ],
+        [
+          -0.0008754,
+          0.00057124,
+          0.0061263
+        ]
+      ],
+      "mesh": "meshes/M_link1.STL",
+      "mesh_origin": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "color": [
+        0.65,
+        0.68,
+        0.72
+      ],
+      "collisions": [
+        {
+          "type": "mesh",
+          "file": "collisions/M_link1_000.obj",
+          "origin": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "approximation": "convexHull",
+          "source_faces": 127982,
+          "hull_vertices": 211
+        }
+      ],
+      "inertia_source": "new_URDF_CAD_inertial_tensor",
+      "inertia_eigenvalues_kg_m2": [
+        0.0036068813191767555,
+        0.005112793758007849,
+        0.006563324922815397
+      ]
+    },
+    {
+      "name": "M_link2",
+      "component": "M_link2",
+      "mass": 1.2475,
+      "com": [
+        0.066232,
+        -0.017753,
+        -6.6e-06
+      ],
+      "inertia": [
+        [
+          0.0017133,
+          -0.00019092,
+          1.66e-06
+        ],
+        [
+          -0.00019092,
+          0.0037117,
+          2.6e-07
+        ],
+        [
+          1.66e-06,
+          2.6e-07,
+          0.0034125
+        ]
+      ],
+      "mesh": "meshes/M_link2.STL",
+      "mesh_origin": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "color": [
+        0.65,
+        0.68,
+        0.72
+      ],
+      "collisions": [
+        {
+          "type": "mesh",
+          "file": "collisions/M_link2_000.obj",
+          "origin": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "approximation": "convexHull",
+          "source_faces": 172073,
+          "hull_vertices": 220
+        }
+      ],
+      "inertia_source": "new_URDF_CAD_inertial_tensor",
+      "inertia_eigenvalues_kg_m2": [
+        0.0016952220543112362,
+        0.003412501604862027,
+        0.0037297763408267364
+      ]
+    }
+  ],
+  "joints": [
+    {
+      "name": "L_joint1",
+      "parent": "base_link",
+      "child": "L_link1",
+      "type": "continuous",
+      "origin": [
+        [
+          -0.9999999999932537,
+          -1.6910176178120395e-08,
+          -3.6731661785933006e-06,
+          4.081179838522075e-17
+        ],
+        [
+          -3.6732051031245293e-06,
+          0.00460365694352925,
+          0.9999894031084798,
+          0.1838
+        ],
+        [
+          0.0,
+          0.999989403115226,
+          -0.004603656943560307,
+          -0.00083697
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "axis": [
+        -4.1363920675910825e-13,
+        2.0644597142904786e-13,
+        1.0
+      ],
+      "limit": {
+        "lower": "-3.14",
+        "upper": "3.14",
+        "effort": "100",
+        "velocity": "1"
+      }
+    },
+    {
+      "name": "L_joint2",
+      "parent": "L_link1",
+      "child": "L_link2",
+      "type": "continuous",
+      "origin": [
+        [
+          -0.7078880624130635,
+          0.7063246357681988,
+          -0.0,
+          0.21
+        ],
+        [
+          -0.7063246357681988,
+          -0.7078880624130635,
+          0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "axis": [
+        1.4699179373689475e-13,
+        -4.3830434073854896e-13,
+        1.0
+      ],
+      "limit": {
+        "lower": "-3.14",
+        "upper": "3.14",
+        "effort": "100",
+        "velocity": "1"
+      }
+    },
+    {
+      "name": "L_joint3",
+      "parent": "L_link2",
+      "child": "L_link3",
+      "type": "continuous",
+      "origin": [
+        [
+          -3.673205103346574e-06,
+          0.9999999999932537,
+          -0.0,
+          0.25
+        ],
+        [
+          -0.9999999999932537,
+          -3.673205103346574e-06,
+          0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0,
+          0.015
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "axis": [
+        4.3830390705768e-13,
+        1.4699352846037075e-13,
+        1.0
+      ],
+      "limit": {
+        "lower": "-3.14",
+        "upper": "3.14",
+        "effort": "100",
+        "velocity": "1"
+      }
+    },
+    {
+      "name": "LLL_joint2",
+      "parent": "L_link2",
+      "child": "LLL_link2",
+      "type": "continuous",
+      "origin": [
+        [
+          0.7466929269388827,
+          0.6651689055115584,
+          0.0,
+          0.050754
+        ],
+        [
+          -0.6651689055115584,
+          0.7466929269388827,
+          -0.0,
+          0.005
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0,
+          -0.002
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "axis": [
+        4.01304369509331e-13,
+        -2.2950478323346957e-13,
+        1.0
+      ],
+      "limit": {
+        "lower": "-3.14",
+        "upper": "3.14",
+        "effort": "100",
+        "velocity": "1"
+      }
+    },
+    {
+      "name": "R_joint1",
+      "parent": "base_link",
+      "child": "R_link1",
+      "type": "continuous",
+      "origin": [
+        [
+          -0.9999999999932537,
+          -1.6910176178120395e-08,
+          -3.6731661785933006e-06,
+          -4.058975378029572e-17
+        ],
+        [
+          -3.6732051031245293e-06,
+          0.00460365694352925,
+          0.9999894031084798,
+          -0.1828
+        ],
+        [
+          0.0,
+          0.999989403115226,
+          -0.004603656943560307,
+          0.00083241
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "axis": [
+        4.1363920675910825e-13,
+        -2.0644597142904786e-13,
+        -1.0
+      ],
+      "limit": {
+        "lower": "-3.14",
+        "upper": "3.14",
+        "effort": "100",
+        "velocity": "1"
+      }
+    },
+    {
+      "name": "R_jonit2",
+      "parent": "R_link1",
+      "child": "R_link2",
+      "type": "continuous",
+      "origin": [
+        [
+          -0.7079078928914886,
+          0.7063047608376519,
+          -0.0,
+          0.21
+        ],
+        [
+          -0.7063047608376519,
+          -0.7079078928914886,
+          0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "axis": [
+        -1.4700437048209558e-13,
+        4.38300871291597e-13,
+        -1.0
+      ],
+      "limit": {
+        "lower": "-3.14",
+        "upper": "3.14",
+        "effort": "100",
+        "velocity": "1"
+      }
+    },
+    {
+      "name": "R_joint3",
+      "parent": "R_link2",
+      "child": "R_link3",
+      "type": "continuous",
+      "origin": [
+        [
+          -1.0,
+          3.2310891488651735e-15,
+          -0.0,
+          0.249999999999996
+        ],
+        [
+          -3.2310891488651735e-15,
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0,
+          -0.0150000000000006
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "axis": [
+        1.4700437048209558e-13,
+        -4.38301304972466e-13,
+        -1.0
+      ],
+      "limit": {
+        "lower": "-3.14",
+        "upper": "3.14",
+        "effort": "100",
+        "velocity": "1"
+      }
+    },
+    {
+      "name": "RRR_joint2",
+      "parent": "R_link2",
+      "child": "RRR_link2",
+      "type": "continuous",
+      "origin": [
+        [
+          0.7466945248893819,
+          0.6651671117096968,
+          0.0,
+          0.0507543101617981
+        ],
+        [
+          -0.6651671117096968,
+          0.7466945248893819,
+          -0.0,
+          0.00500000000000107
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0,
+          0.00199999999999906
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "axis": [
+        -4.013103326212797e-13,
+        2.294943748926137e-13,
+        -1.0
+      ],
+      "limit": {
+        "lower": "-3.14",
+        "upper": "3.14",
+        "effort": "100",
+        "velocity": "1"
+      }
+    },
+    {
+      "name": "LL_joint1",
+      "parent": "base_link",
+      "child": "LL_link1",
+      "type": "continuous",
+      "origin": [
+        [
+          0.932412589776207,
+          -0.36139557472899414,
+          3.1513912035121844e-05,
+          4.3298697960381107e-17
+        ],
+        [
+          -0.0016817694280125224,
+          -0.004251821307769586,
+          0.9999895467789439,
+          0.195
+        ],
+        [
+          -0.3613916629896402,
+          -0.9324028960604245,
+          -0.004572235745841337,
+          -0.00088797
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "axis": [
+        -2.145327389553456e-05,
+        4.201428062387911e-05,
+        0.9999999988872788
+      ],
+      "limit": {
+        "lower": "-3.14",
+        "upper": "3.14",
+        "effort": "100",
+        "velocity": "1"
+      }
+    },
+    {
+      "name": "LL_joint2",
+      "parent": "LL_link1",
+      "child": "LL_link2",
+      "type": "continuous",
+      "origin": [
+        [
+          -0.7079078928914886,
+          -0.7063047608376519,
+          0.0,
+          0.1134
+        ],
+        [
+          0.7063047608376519,
+          -0.7079078928914886,
+          0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "axis": [
+        4.4861828346826884e-05,
+        -1.4589691379831606e-05,
+        0.9999999988872788
+      ],
+      "limit": {
+        "lower": "-3.14",
+        "upper": "3.14",
+        "effort": "100",
+        "velocity": "1"
+      }
+    },
+    {
+      "name": "LL_joint3",
+      "parent": "LL_link2",
+      "child": "LL_link3",
+      "type": "continuous",
+      "origin": [
+        [
+          0.28266542465752276,
+          -0.9592185661793574,
+          0.0,
+          0.135
+        ],
+        [
+          0.9592185661793574,
+          0.28266542465752276,
+          0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "axis": [
+        -1.3138150857941802e-06,
+        -4.715629997253078e-05,
+        0.9999999988872788
+      ],
+      "limit": {
+        "lower": "-3.14",
+        "upper": "3.14",
+        "effort": "100",
+        "velocity": "1"
+      }
+    },
+    {
+      "name": "LL_link4",
+      "parent": "LL_link3",
+      "child": "LL_link4",
+      "type": "continuous",
+      "origin": [
+        [
+          0.6450361866825487,
+          0.7641520253653956,
+          0.0,
+          0.200508940199321
+        ],
+        [
+          -0.7641520253653956,
+          0.6450361866825487,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "axis": [
+        3.5187123859801e-05,
+        -3.142147437110339e-05,
+        0.9999999988872786
+      ],
+      "limit": {
+        "lower": "-3.14",
+        "upper": "3.14",
+        "effort": "100",
+        "velocity": "1"
+      }
+    },
+    {
+      "name": "RR_joint1",
+      "parent": "base_link",
+      "child": "RR_link1",
+      "type": "continuous",
+      "origin": [
+        [
+          0.932412589776207,
+          -0.36139557472899414,
+          3.1513912035121844e-05,
+          -4.3076653355456075e-17
+        ],
+        [
+          -0.0016817694280125224,
+          -0.004251821307769586,
+          0.9999895467789439,
+          -0.194
+        ],
+        [
+          -0.3613916629896402,
+          -0.9324028960604245,
+          -0.004572235745841337,
+          0.00088342
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "axis": [
+        2.145327389553456e-05,
+        -4.201428062387911e-05,
+        -0.9999999988872788
+      ],
+      "limit": {
+        "lower": "-3.14",
+        "upper": "3.14",
+        "effort": "100",
+        "velocity": "1"
+      }
+    },
+    {
+      "name": "RR_joint2",
+      "parent": "RR_link1",
+      "child": "RR_link2",
+      "type": "continuous",
+      "origin": [
+        [
+          -0.7079078928914958,
+          -0.7063047608376447,
+          0.0,
+          0.1134
+        ],
+        [
+          0.7063047608376447,
+          -0.7079078928914958,
+          0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "axis": [
+        -4.4861828346826884e-05,
+        1.4589691379832473e-05,
+        -0.9999999988872788
+      ],
+      "limit": {
+        "lower": "-3.14",
+        "upper": "3.14",
+        "effort": "100",
+        "velocity": "1"
+      }
+    },
+    {
+      "name": "RR_joint3",
+      "parent": "RR_link2",
+      "child": "RR_link3",
+      "type": "continuous",
+      "origin": [
+        [
+          0.28266542465753236,
+          -0.9592185661793546,
+          0.0,
+          0.135
+        ],
+        [
+          0.9592185661793546,
+          0.28266542465753236,
+          0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "axis": [
+        1.3138150857928792e-06,
+        4.715629997253034e-05,
+        -0.9999999988872788
+      ],
+      "limit": {
+        "lower": "-3.14",
+        "upper": "3.14",
+        "effort": "100",
+        "velocity": "1"
+      }
+    },
+    {
+      "name": "RR_joint4",
+      "parent": "RR_link3",
+      "child": "RR_link4",
+      "type": "continuous",
+      "origin": [
+        [
+          0.6450361866825517,
+          0.7641520253653931,
+          0.0,
+          0.200508940199321
+        ],
+        [
+          -0.7641520253653931,
+          0.6450361866825517,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "axis": [
+        -3.5187123859801376e-05,
+        3.142147437110252e-05,
+        -0.9999999988872788
+      ],
+      "limit": {
+        "lower": "-3.14",
+        "upper": "3.14",
+        "effort": "100",
+        "velocity": "1"
+      }
+    },
+    {
+      "name": "M_joint1",
+      "parent": "base_link",
+      "child": "M_link1",
+      "type": "continuous",
+      "origin": [
+        [
+          0.002974287020564794,
+          0.9999952592292616,
+          0.0007969540270125752,
+          1.934275615464922e-19
+        ],
+        [
+          0.004553666706567941,
+          -0.0008104932565800027,
+          0.9999893035528964,
+          0.000871120294103966
+        ],
+        [
+          0.999985208758732,
+          -0.002970626143241535,
+          -0.004556055758251368,
+          0.081496878157591
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "axis": [
+        0.999995576798577,
+        -0.00297428607600303,
+        0.0
+      ],
+      "limit": {}
+    },
+    {
+      "name": "M_joint2",
+      "parent": "M_link1",
+      "child": "M_link2",
+      "type": "continuous",
+      "origin": [
+        [
+          0.0029742870205461134,
+          -0.999995576795768,
+          -2.370370771290652e-06,
+          0.0970004290524357
+        ],
+        [
+          0.9999952592292617,
+          0.002974287965084529,
+          -0.0007969505019293783,
+          0.0
+        ],
+        [
+          0.0007969540270198034,
+          0.0,
+          0.999999682432089,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "limit": {}
+    },
+    {
+      "name": "L_spring_slide",
+      "parent": "LLL_link2",
+      "child": "LLL_link1",
+      "type": "prismatic",
+      "origin": [
+        [
+          -0.9999999996704317,
+          -2.5673655418467678e-05,
+          -9.69985098895678e-20,
+          0.1622723373567433
+        ],
+        [
+          2.5673655418467678e-05,
+          -0.9999999996704317,
+          -5.156023467250609e-19,
+          -4.930439849991711e-06
+        ],
+        [
+          -9.698527246061739e-20,
+          -5.156048368614537e-19,
+          1.0,
+          -1.229656033381662e-15
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "axis": [
+        -0.9999999999889074,
+        4.710080517595357e-06,
+        -7.552587485401335e-15
+      ],
+      "limit": {
+        "lower": "-0.010272337431645837",
+        "upper": "0.06972766256835417",
+        "effort": "1000",
+        "velocity": "100"
+      }
+    },
+    {
+      "name": "R_spring_slide",
+      "parent": "RRR_link2",
+      "child": "RRR_link1",
+      "type": "prismatic",
+      "origin": [
+        [
+          -1.0,
+          -1.4547323094649232e-15,
+          -5.039846036163182e-20,
+          0.1622710531571004
+        ],
+        [
+          1.4547323094649232e-15,
+          -1.0,
+          -6.538564957211165e-19,
+          -7.44814366432367e-15
+        ],
+        [
+          -5.039846036163087e-20,
+          -6.538564957211166e-19,
+          1.0,
+          5.328720005379266e-17
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "axis": [
+        -0.9999999999999998,
+        4.494134895499137e-14,
+        2.249046116714355e-16
+      ],
+      "limit": {
+        "lower": "-0.01027105315710046",
+        "upper": "0.06972894684289954",
+        "effort": "1000",
+        "velocity": "100"
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "name": "L_rocker_P",
+      "type": "spherical",
+      "body0": "L_link1",
+      "body1": "LL_link3",
+      "local_pos0_m": [
+        0.1134,
+        -0.0,
+        0.0
+      ],
+      "local_pos1_m": [
+        0.13450704462622237,
+        -0.011522970653667228,
+        -0.011204106322676493
+      ],
+      "source_transverse_gap_m": 2.4479930964959893e-17,
+      "physics:excludeFromArticulation": true,
+      "source": "R4 constraint migrated through old_to_gimbal_local_v1",
+      "zero_reprojection_delta_m": 3.469446951953614e-17
+    },
+    {
+      "name": "L_upper_E",
+      "type": "spherical",
+      "body0": "L_link2",
+      "body1": "LL_link4",
+      "local_pos0_m": [
+        -0.0647772,
+        -0.0171149,
+        0.0
+      ],
+      "local_pos1_m": [
+        0.09659793751092523,
+        1.1393201944591152e-06,
+        -0.011206875195567402
+      ],
+      "source_transverse_gap_m": 2.0816681711721685e-17,
+      "physics:excludeFromArticulation": true,
+      "source": "R4 constraint migrated through old_to_gimbal_local_v1",
+      "zero_reprojection_delta_m": 2.0816681711721685e-17
+    },
+    {
+      "name": "R_rocker_P",
+      "type": "spherical",
+      "body0": "R_link1",
+      "body1": "RR_link3",
+      "local_pos0_m": [
+        0.1134,
+        -0.0,
+        0.0
+      ],
+      "local_pos1_m": [
+        0.1345078126204317,
+        -0.011523246167289811,
+        0.011196125938940319
+      ],
+      "source_transverse_gap_m": 1.4979264390648768e-17,
+      "physics:excludeFromArticulation": true,
+      "source": "R4 constraint migrated through old_to_gimbal_local_v1",
+      "zero_reprojection_delta_m": 2.6479404645468863e-17
+    },
+    {
+      "name": "R_upper_E",
+      "type": "spherical",
+      "body0": "R_link2",
+      "body1": "RR_link4",
+      "local_pos0_m": [
+        -0.0647772,
+        -0.0171149,
+        0.0
+      ],
+      "local_pos1_m": [
+        0.09660026815096222,
+        6.00424927957171e-07,
+        0.011193356979091199
+      ],
+      "source_transverse_gap_m": 2.8609792490763984e-17,
+      "physics:excludeFromArticulation": true,
+      "source": "R4 constraint migrated through old_to_gimbal_local_v1",
+      "zero_reprojection_delta_m": 5.74559192981931e-17
+    },
+    {
+      "name": "L_spring_upper_mount",
+      "type": "spherical",
+      "body0": "L_link1",
+      "body1": "LLL_link1",
+      "local_pos0_m": [
+        0.0155904605531175,
+        -0.0485585990298489,
+        -0.00200000000000122
+      ],
+      "local_pos1_m": [
+        5.251399321398721e-17,
+        -2.3822462393534927e-17,
+        9.603039105968865e-20
+      ],
+      "physics:excludeFromArticulation": true,
+      "zero_reprojection_delta_m": 1.2143064331837653e-17,
+      "source_transverse_gap_m": 0.0
+    },
+    {
+      "name": "R_spring_upper_mount",
+      "type": "spherical",
+      "body0": "R_link1",
+      "body1": "RRR_link1",
+      "local_pos0_m": [
+        0.0155904605531203,
+        -0.0485585990298485,
+        0.0019999999999991
+      ],
+      "local_pos1_m": [
+        -1.0123746545536136e-16,
+        -8.169076945100924e-18,
+        6.351900240183374e-20
+      ],
+      "physics:excludeFromArticulation": true,
+      "zero_reprojection_delta_m": 2.964296775167219e-17,
+      "source_transverse_gap_m": 0.0
+    }
+  ],
+  "spring_binding": {
+    "L_spring_slide": {
+      "joint_coordinate": "extension_relative_to_CAD_zero_m",
+      "source_mount_distance_m": 0.16227233743164585,
+      "stroke_m": 0.08,
+      "full_extension_pin_distance_m": 0.232,
+      "compression_at_q_zero_m": 0.06972766256835417,
+      "compression_expression": "compression_at_q_zero_m - q_m",
+      "effort_sign": 1,
+      "pressure_mpa": 10.0,
+      "reference_hardware_verified": false
+    },
+    "R_spring_slide": {
+      "joint_coordinate": "extension_relative_to_CAD_zero_m",
+      "source_mount_distance_m": 0.16227105315710047,
+      "stroke_m": 0.08,
+      "full_extension_pin_distance_m": 0.232,
+      "compression_at_q_zero_m": 0.06972894684289954,
+      "compression_expression": "compression_at_q_zero_m - q_m",
+      "effort_sign": 1,
+      "pressure_mpa": 10.0,
+      "reference_hardware_verified": false
+    }
+  },
+  "external_constraints_required": true,
+  "usd_generated": true,
+  "training_ready": false,
+  "nominal_only": true,
+  "gimbal_state": "independent_disturbance",
+  "gimbal_adapter": {
+    "version": "gimbal_oldtree_nominal_v1",
+    "nominal_only": true,
+    "gimbal_state": "independent_disturbance",
+    "knee_stops": false,
+    "usd_lock": {
+      "M_joint1": null,
+      "M_joint2": null
+    }
+  },
+  "knee_inner_limits_deg": [
+    40.0,
+    107.0
+  ],
+  "knee_limit_semantics": "nominal_birth_reference_only; continuous joints; no physical stops",
+  "total_mass_kg": 21.44174,
+  "usd": "robot.usda",
+  "usd_prim_path": "/Robot",
+  "usd_articulation_root_path": "/Robot/base_link",
+  "root_alignment": {
+    "source_to_training": "Rz(+pi/2)",
+    "map": "new(x,y,z)->training(-y,x,z)",
+    "base_link_visual_collision_inertial_and_child_joint_origins_transformed": true,
+    "other_link_local_frames_unchanged": true
+  },
+  "urdf": "robot_training_frame.urdf",
+  "training_frame_urdf_sha256": "ff8cd31eb12824c8db15726de3a41e5ba0c0fd6ea20ed7958b683823adb01ec2",
+  "source_root_urdf_sha256": "da8136d5654de4e2b718e8213ba436159720f0b9adc462df1a0756cd7854f037",
+  "adapted_source_frame_urdf_sha256": "e3b36db6312e0f8867012472dd5f34538dbeac590bfe1a0de8a054ae11f4d9e7",
+  "inertial_frame_semantics": "All URDF inertial origin orientations are identity; full CAD tensors are preserved, with base tensor rotated into the training root frame.",
+  "gimbal_urdf_adapter": {
+    "version": "gimbal_oldtree_nominal_v1",
+    "nominal_only": true,
+    "gimbal_state": "independent_disturbance",
+    "knee_stops": false
+  }
+}

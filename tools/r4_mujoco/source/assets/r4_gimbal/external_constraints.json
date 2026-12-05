@@ -1,0 +1,203 @@
+{
+  "schema": "csl_gimbal_oldtree_adapter_v1",
+  "source_urdf": "gimbal_source.urdf",
+  "adapted_urdf": "robot_training_frame.urdf",
+  "preserved_links": [
+    "M_link1",
+    "M_link2"
+  ],
+  "removed_joints": [
+    "LLL_jointt1",
+    "RRR_joint1"
+  ],
+  "added_joints": [
+    "L_spring_slide",
+    "R_spring_slide"
+  ],
+  "external_constraints": [
+    {
+      "name": "L_rocker_P",
+      "type": "spherical",
+      "body0": "L_link1",
+      "body1": "LL_link3",
+      "local_pos0_m": [
+        0.1134,
+        -0.0,
+        0.0
+      ],
+      "local_pos1_m": [
+        0.13450704462622237,
+        -0.011522970653667228,
+        -0.011204106322676493
+      ],
+      "source_transverse_gap_m": 2.4479930964959893e-17,
+      "physics:excludeFromArticulation": true,
+      "source": "R4 constraint migrated through old_to_gimbal_local_v1",
+      "zero_reprojection_delta_m": 3.469446951953614e-17
+    },
+    {
+      "name": "L_upper_E",
+      "type": "spherical",
+      "body0": "L_link2",
+      "body1": "LL_link4",
+      "local_pos0_m": [
+        -0.0647772,
+        -0.0171149,
+        0.0
+      ],
+      "local_pos1_m": [
+        0.09659793751092523,
+        1.1393201944591152e-06,
+        -0.011206875195567402
+      ],
+      "source_transverse_gap_m": 2.0816681711721685e-17,
+      "physics:excludeFromArticulation": true,
+      "source": "R4 constraint migrated through old_to_gimbal_local_v1",
+      "zero_reprojection_delta_m": 2.0816681711721685e-17
+    },
+    {
+      "name": "R_rocker_P",
+      "type": "spherical",
+      "body0": "R_link1",
+      "body1": "RR_link3",
+      "local_pos0_m": [
+        0.1134,
+        -0.0,
+        0.0
+      ],
+      "local_pos1_m": [
+        0.1345078126204317,
+        -0.011523246167289811,
+        0.011196125938940319
+      ],
+      "source_transverse_gap_m": 1.4979264390648768e-17,
+      "physics:excludeFromArticulation": true,
+      "source": "R4 constraint migrated through old_to_gimbal_local_v1",
+      "zero_reprojection_delta_m": 2.6479404645468863e-17
+    },
+    {
+      "name": "R_upper_E",
+      "type": "spherical",
+      "body0": "R_link2",
+      "body1": "RR_link4",
+      "local_pos0_m": [
+        -0.0647772,
+        -0.0171149,
+        0.0
+      ],
+      "local_pos1_m": [
+        0.09660026815096222,
+        6.00424927957171e-07,
+        0.011193356979091199
+      ],
+      "source_transverse_gap_m": 2.8609792490763984e-17,
+      "physics:excludeFromArticulation": true,
+      "source": "R4 constraint migrated through old_to_gimbal_local_v1",
+      "zero_reprojection_delta_m": 5.74559192981931e-17
+    },
+    {
+      "name": "L_spring_upper_mount",
+      "type": "spherical",
+      "body0": "L_link1",
+      "body1": "LLL_link1",
+      "local_pos0_m": [
+        0.0155904605531175,
+        -0.0485585990298489,
+        -0.00200000000000122
+      ],
+      "local_pos1_m": [
+        5.251399321398721e-17,
+        -2.3822462393534927e-17,
+        9.603039105968865e-20
+      ],
+      "physics:excludeFromArticulation": true,
+      "zero_reprojection_delta_m": 1.2143064331837653e-17,
+      "source_transverse_gap_m": 0.0
+    },
+    {
+      "name": "R_spring_upper_mount",
+      "type": "spherical",
+      "body0": "R_link1",
+      "body1": "RRR_link1",
+      "local_pos0_m": [
+        0.0155904605531203,
+        -0.0485585990298485,
+        0.0019999999999991
+      ],
+      "local_pos1_m": [
+        -1.0123746545536136e-16,
+        -8.169076945100924e-18,
+        6.351900240183374e-20
+      ],
+      "physics:excludeFromArticulation": true,
+      "zero_reprojection_delta_m": 2.964296775167219e-17,
+      "source_transverse_gap_m": 0.0
+    }
+  ],
+  "spring_binding": {
+    "joint_coordinate": "extension_relative_to_CAD_zero_m",
+    "stroke_m": 0.08,
+    "full_extension_pin_distance_m": 0.232,
+    "compression_expression": "compression_at_q_zero_m - q_m",
+    "pressure_mpa": 10.0
+  },
+  "source_zero_report": {
+    "L": {
+      "source_zero_mount_distance_m": 0.16227233743164585,
+      "source_zero_compression_m": 0.06972766256835417,
+      "slide_axis_in_upper_child_frame": [
+        -0.9999999999889074,
+        4.710080517595357e-06,
+        -7.552587485401335e-15
+      ],
+      "external_upper_mount_body0_local_m": [
+        0.0155904605531175,
+        -0.0485585990298489,
+        -0.00200000000000122
+      ]
+    },
+    "R": {
+      "source_zero_mount_distance_m": 0.16227105315710047,
+      "source_zero_compression_m": 0.06972894684289954,
+      "slide_axis_in_upper_child_frame": [
+        -0.9999999999999998,
+        4.494134895499137e-14,
+        2.2490461167143545e-16
+      ],
+      "external_upper_mount_body0_local_m": [
+        0.0155904605531203,
+        -0.0485585990298485,
+        0.0019999999999991
+      ]
+    }
+  },
+  "note": "URDF is tree-only. The external spherical constraints must be added to the USD/PhysX asset.",
+  "leg_constraint_migration": {
+    "source_model_spec_sha256": "0ac82045ab584f20091538aa782d93ea545382dc701faca1f8ae92aeb7cd1997",
+    "local_coordinate_transform": [
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "migrated_constraint_names": [
+      "L_rocker_P",
+      "L_upper_E",
+      "R_rocker_P",
+      "R_upper_E"
+    ]
+  },
+  "training_frame_alignment": "coordinate_mapping.json",
+  "model_identity": "gimbal_oldtree_adapter_v1; distinct from prior R4 asset"
+}
