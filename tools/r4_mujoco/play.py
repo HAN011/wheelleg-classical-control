@@ -40,6 +40,8 @@ def play(sim, status):
         camera.azimuth, camera.elevation = 133., -12.
         options.geomgroup[3] = 0
         scene = mj.MjvScene(model, maxgeom=1000)
+        # Avoid flickering OpenGL shadow-map artifacts on the step surface.
+        scene.flags[mj.mjtRndFlag.mjRND_SHADOW] = 0
         context = mj.MjrContext(model, mj.mjtFontScale.mjFONTSCALE_150)
         paused, fault, brake = True, None, False
         reset_count, native_total = 0, 0
