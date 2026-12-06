@@ -7,7 +7,7 @@
   "contact_swing_deg": 10.0,
   "contact_s": 0.55,
   "tuck_speed": 0.40,
-  "tuck_s": 0.90,
+  "tuck_s": 0.18,
   "tuck_retreat": 0.020,
   "tuck_lower": 0.0187,
   "deck_center": 0.0564,

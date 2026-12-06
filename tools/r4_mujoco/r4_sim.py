@@ -605,10 +605,21 @@ class R4:
             error[2:4] = 0.
         if self.airborne:
             error[[0, 1, 2, 3, 8, 9]] = 0.
-        gain_lengths = np.clip(lengths, *self.length_range)
-        self.gain_clamped = bool(np.any(gain_lengths != lengths))
-        basis = np.prod(gain_lengths ** self.exponents, axis=1)
-        output = (self.gains[self.gain] @ basis) @ error
+        if climb and self.phase == Phase.CLIMB_CONTRACT:
+            # Both portions of the tuck trajectory use pitch, heading, and swing PD.
+            self.gain = 'pd'
+            self.gain_clamped = False
+            lean = np.clip(-.50 * error[0] - .32 * error[1], -.12, .12)
+            forward = 24. * (error[8] - lean) + 2.4 * error[9]
+            steer = 2. * error[2] + .25 * error[3]
+            wheel = -(forward + SIDE * steer)
+            swing_effort = 40. * error[[4, 6]] + 2. * error[[5, 7]]
+            output = np.r_[wheel, swing_effort]
+        else:
+            gain_lengths = np.clip(lengths, *self.length_range)
+            self.gain_clamped = bool(np.any(gain_lengths != lengths))
+            basis = np.prod(gain_lengths ** self.exponents, axis=1)
+            output = (self.gains[self.gain] @ basis) @ error
         if climb is None and self.phase == Phase.CLIMB_EXTEND:
             output[:2] -= .95
         if ref.mode == Mode.SPIN_CONTROL and not self.airborne:
