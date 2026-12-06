@@ -1,7 +1,5 @@
 {
-  "baseline_id": "csl-r4-classical-mujoco-1ms-planned-spin-exit-20261206",
-  "parent_baseline_id": "csl-r4-classical-mujoco-1ms-h7-jump-20261206",
-  "parent_manifest_sha256": "0849bba5fa3d43abecccc1007e3ff61dba3c33f4df9e6534e6c4816c2b2efde9",
+  "baseline_id": "csl-r4-classical-mujoco-1ms-integrated-candidate-20261206",
   "runtime": {
     "python": "3.12.15",
     "mujoco": "4.1.0",
@@ -16,10 +14,12 @@
     "height_m": 0.2,
     "depth_m": 0.8,
     "width_m": 1.0,
-    "replay_entry": "evaluate_climb20.py"
+    "replay_entry": "evaluate_climb20.py",
+    "acceptance": {
+      "receipt": "validation/climb20/verification.json"
+    }
   },
   "asset_manifest": "ASSETS.sha256",
-  "controller_commit": "087351953a9cdbd9b8d28874ab64eff2839670c1",
   "jump": {
     "preload_length_m": 0.196,
     "preload_ramp_s": 0.18,
@@ -62,5 +62,19 @@
       "paired_cases": 32,
       "phase_grid_cases": 36
     }
-  }
+  },
+  "parents": {
+    "planned_spin_exit": {
+      "baseline_id": "csl-r4-classical-mujoco-1ms-planned-spin-exit-20261206",
+      "commit": "1623f9066413fce0f9144b75a7b1bbfa89cad3c1",
+      "manifest_sha256": "3aa74393c628e289f200b826f1195934c220b96eee387c84d17d14138e0dff47"
+    },
+    "climb20_short_tuck": {
+      "baseline_id": "csl-r4-classical-mujoco-1ms-climb20-short-tuck-20261206",
+      "commit": "72d2b8f098fde0f667c40f61cfaaf03e10f30b9e",
+      "manifest_sha256": "4e28d58cb8829af6c5fbbf61fe14fd8cdd2dc94acebe7a075a736aa6cd533505"
+    }
+  },
+  "integration_acceptance": "validation/integration/verification.json",
+  "status": "integration_candidate"
 }

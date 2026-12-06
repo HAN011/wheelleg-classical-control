@@ -20,10 +20,12 @@ def run(config, *, initial_yaw_deg=0.):
     mj.mju_axisAngle2Quat(sim.data.qpos[3:7], np.array([0., 0., 1.]), math.radians(initial_yaw_deg))
     mj.mj_forward(sim.model, sim.data)
     first = {}
-    deck_hold = loss = max_loss = clipped = jump_ticks = 0
+    deck_hold = max_step_loss = 0.
+    loss = max_loss = clipped = jump_ticks = 0
+    gains = set()
     impulse = 0.
     outcome = 'Timeout'
-    for _ in range(round(7. / FEEDBACK_DT)):
+    for _ in range(round(22. / FEEDBACK_DT)):
         if sim.data.time >= .85 and not climb.events:
             sim.start_maneuver(Maneuver.CLIMB, climb_pose=((0., 0.), 0.))
             if sim.maneuver != Maneuver.CLIMB:
@@ -36,7 +38,10 @@ def run(config, *, initial_yaw_deg=0.):
         clipped += int(sim.clipped)
         jump_ticks += int(Phase.JUMP_CONTRACT <= sim.phase <= Phase.JUMP_FINISH)
         impulse += sim.nonwheel * FEEDBACK_DT
-        deck_hold = max(deck_hold, climb.deck_ticks)
+        deck_hold = max(deck_hold, climb.deck_time)
+        if sim.maneuver == Maneuver.CLIMB:
+            gains.add(sim.gain)
+        max_step_loss = max(max_step_loss, climb.contact_loss)
         for region, name in ((FACE, 'face'), (EDGE, 'edge'), (DECK, 'deck')):
             if np.any(climb.normals[:, region] > 1.):
                 first.setdefault(name, sim.data.time)
@@ -58,7 +63,10 @@ def run(config, *, initial_yaw_deg=0.):
         'nonwheel_impulse_ns': impulse,
         'peak_closure_m': sim.peak_closure,
         'simultaneous_wheel_unload_ms': max_loss * FEEDBACK_DT * 1000.,
-        'deck_hold_s': deck_hold * FEEDBACK_DT,
+        'longest_loss_of_bilateral_step_contact_ms': max_step_loss * 1000.,
+        'deck_hold_s': deck_hold,
+        'recovery_s': climb.recovery_s,
+        'gains': sorted(gains),
         'clipped_ticks': clipped,
         'vmc_invalid_ticks': sim.vmc_invalid_ticks,
         'jump_ticks': jump_ticks,

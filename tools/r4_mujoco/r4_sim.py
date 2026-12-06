@@ -8,7 +8,7 @@ import numpy as np
 
 from build_model import (ASSET, CONFIG, DT, FEEDBACK_DT, MODEL, ROOT,
                          STEP_APPROACH, STEP_HEIGHT, STEP_LENGTH, STEP_WIDTH, read)
-from climb20 import Climb20, DECK_HOLD_S, PARK_SPEED, load_step_model
+from climb20 import Climb20, POSITION_LIMIT, load_step_model
 from h7_modes import Command, Maneuver, Mode, ModeController, Phase, Sensors
 from leg_length_pd import DEFAULT_PROFILE, PROFILES, LegLengthFeedback
 from spin_exit import SpinExit
@@ -343,7 +343,13 @@ class R4:
                 self.maneuver_result = 'Move off the step before retrying'
                 return
             if self.climb20:
-                origin, heading = climb_pose if climb_pose is not None else (self.data.xpos[self.root, :2], self.yaw)
+                if climb_pose is None:
+                    origin, heading = self.data.xpos[self.root, :2], self.yaw
+                    # A step placed from the current chassis pose starts a new approach.
+                    self.position_ref = self.distance
+                    self.speed_ref = 0.
+                else:
+                    origin, heading = climb_pose
                 self.climb20.start(self, origin, heading)
             else:
                 self.step_heading = np.array([math.cos(self.yaw), math.sin(self.yaw)])
@@ -553,7 +559,7 @@ class R4:
         self.previous_angle = wheel_angle
         support = self.wheel_support.mean()
         self.ever_supported |= support > 80.
-        if climb and climb.on_wall:
+        if climb and climb.stage == 'tuck':
             self.airborne = not np.any(climb.normals > 3.)
         else:
             self.airborne = self.ever_supported and (support <= 80. if self.airborne else support < 20.)
@@ -592,7 +598,7 @@ class R4:
         self.speed_ref += float(np.clip(ref.speed - self.speed_ref, -RAMP * FEEDBACK_DT, RAMP * FEEDBACK_DT))
         self.position_ref += (previous_ref + self.speed_ref) * FEEDBACK_DT / 2
         if spinning or climbing or jumping:
-            limit = climb.config.position_limit if climb else .25
+            limit = POSITION_LIMIT if climb else .25
             self.position_ref = self.distance + float(np.clip(self.position_ref - self.distance, -limit, limit))
         if self.spin_exit is not None:
             self.yaw_ref = self.yaw
@@ -647,19 +653,28 @@ class R4:
                           np.clip(yaw_error, -1.5, 1.5), self.yaw_rate - self.yaw_rate_ref,
                           swing_error[0], swing_rate[0], swing_error[1], swing_rate[1],
                           self.pitch - pitch_ref, omega[1]])
-        if self.phase in (Phase.CLIMB_EXTEND, Phase.CLIMB_CONTRACT):
+        if climb is None and self.phase in (Phase.CLIMB_EXTEND, Phase.CLIMB_CONTRACT):
             error[2:4] = 0.
         if self.airborne:
             error[[0, 1, 2, 3, 8, 9]] = 0.
-        gain_lengths = np.clip(lengths, *self.length_range)
-        self.gain_clamped = bool(np.any(gain_lengths != lengths))
-        basis = np.prod(gain_lengths ** self.exponents, axis=1)
-        output = (self.gains[self.gain] @ basis) @ error
-        if self.phase == Phase.CLIMB_EXTEND:
+        if climb and self.phase == Phase.CLIMB_CONTRACT:
+            # Both portions of the tuck trajectory use pitch, heading, and swing PD.
+            self.gain = 'pd'
+            self.gain_clamped = False
+            lean = np.clip(-.50 * error[0] - .32 * error[1], -.12, .12)
+            forward = 24. * (error[8] - lean) + 2.4 * error[9]
+            steer = 2. * error[2] + .25 * error[3]
+            wheel = -(forward + SIDE * steer)
+            swing_effort = (climb.config.tuck_swing_k * error[[4, 6]]
+                            + climb.config.tuck_swing_d * error[[5, 7]])
+            output = np.r_[wheel, swing_effort]
+        else:
+            gain_lengths = np.clip(lengths, *self.length_range)
+            self.gain_clamped = bool(np.any(gain_lengths != lengths))
+            basis = np.prod(gain_lengths ** self.exponents, axis=1)
+            output = (self.gains[self.gain] @ basis) @ error
+        if climb is None and self.phase == Phase.CLIMB_EXTEND:
             output[:2] -= .95
-        if climb and climbing:
-            cap = climb.config.wheel_cap
-            output[:2] = np.clip(output[:2], -cap, cap)
         if ref.mode == Mode.SPIN_CONTROL and not self.airborne:
             # Trim the steady differential torque needed to keep rotating against wheel friction.
             yaw_rate_error = self.yaw_rate_ref - self.yaw_rate
@@ -711,8 +726,14 @@ class R4:
         radial_feedforward = gravity_support - roll_force * SIDE
         if (climb and climbing) or spinning or self.spin_preparing:
             self.length_feedback.previous_length = None
-            stiffness, damping = ((climb.config.leg_k, climb.config.leg_d)
-                                  if climb and climbing else (1750., 65.))
+            stiffness, damping = 1750., 65.
+            if climb and climbing:
+                stiffness, damping = climb.config.leg_k, climb.config.leg_d
+                if self.phase == Phase.CLIMB_CONTRACT:
+                    if climb.config.tuck_leg_k is not None:
+                        stiffness = climb.config.tuck_leg_k
+                    if climb.config.tuck_leg_d is not None:
+                        damping = climb.config.tuck_leg_d
             radial_force = (stiffness * (self.commanded_length - lengths) - damping * length_rate
                             + radial_feedforward).clip(-160., 300.)
         else:
@@ -728,15 +749,8 @@ class R4:
             else:
                 self.length_feedback.previous_length = None
                 radial_force = np.zeros(2)
-        if climb and climb.on_wall:
-            radial_force += climb.config.wall_radial_bias
         virtual = radial * radial_force[:, None] + tangent * leg_pitch[:, None]
-        if climb and climbing:
-            virtual += (climb.config.moment_mix - 1.) * tangent * leg_pitch[:, None]
-            if climb.wheel_effort is not None:
-                yaw_trim = float(np.clip(-5. * yaw_error - 1.2 * self.yaw_rate, -1., 1.))
-                wheel_effort = (climb.wheel_effort + yaw_trim * SIDE) * self.wheel_sign
-        elif climbing:
+        if climb is None and climbing:
             lead = .018 if self.phase == Phase.CLIMB_EXTEND else 0.
             maintain_x = (420. * (self.nominal_leg_x + lead - leg[:, 0])
                           - 25. * endpoint_rate[:, 0]).clip(-100., 100.)
@@ -817,9 +831,4 @@ class R4:
             self.peak_closure = max(self.peak_closure, self.closure())
             self.steps += 1
             if self.climb20 and self.maneuver == Maneuver.CLIMB:
-                climb = self.climb20
-                climb.deck_ticks = climb.deck_ticks + 1 if climb.on_deck else 0
-                if climb.stage == 'park' and climb.deck_ticks * DT >= DECK_HOLD_S and abs(self.actual) < PARK_SPEED:
-                    self.finish_maneuver('Climb complete')
-                elif d.time - self.maneuver_since > 7.:
-                    self.finish_maneuver('Maneuver timed out')
+                self.climb20.after_step(self, DT)
