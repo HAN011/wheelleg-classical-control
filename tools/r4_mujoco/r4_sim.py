@@ -10,6 +10,7 @@ from build_model import (ASSET, CONFIG, DT, FEEDBACK_DT, MODEL, ROOT,
                          STEP_APPROACH, STEP_HEIGHT, STEP_LENGTH, STEP_WIDTH, read)
 from climb20 import Climb20, DECK_HOLD_S, PARK_SPEED, load_step_model
 from h7_modes import Command, Maneuver, Mode, ModeController, Phase, Sensors
+from leg_length_pd import DEFAULT_PROFILE, PROFILES, LegLengthFeedback
 
 
 LEG = np.array([0, 1, 3, 4])
@@ -47,8 +48,6 @@ SPIN_MOVE_YAW_FRACTION = .80
 LENGTH_RATE = .04
 LENGTH_RANGE = (.175, .315)
 LANDING_EXTENSION = .025
-LANDING_STIFFNESS = 2800.
-LANDING_DAMPING = 100.
 # The measured startup draw of the prior single-car PhysX session.
 ROUND_TRIP_DELAY = .002332801564086443
 # Include a numerically exact horizontal pose in both geometric boundary checks.
@@ -191,6 +190,7 @@ class R4:
         self.reset()
 
     def reset(self):
+        self.length_feedback = LegLengthFeedback()
         m, d = self.model, self.data
         mj.mj_resetData(m, d)
         for name, angle in self.nominal.items():
@@ -508,7 +508,8 @@ class R4:
         old_q, old_dq = self.feedback_history[-2 - self.uplink_lag]
         q = recent_q + self.uplink_mix * (old_q - recent_q)
         dq = recent_dq + self.uplink_mix * (old_dq - recent_dq)
-        jac, valid = self.map.jacobian(q[LEG].reshape(2, 2))
+        pairs = q[LEG].reshape(2, 2)
+        jac, valid = self.map.jacobian(pairs)
         if not valid:
             self.vmc_invalid_ticks += 1
             if self.maneuver != Maneuver.MOVING_JUMP and not self.airborne:
@@ -651,16 +652,28 @@ class R4:
             gravity_support = (self.supported_mass / 2.) * (radial @ gravity_body[XZ])
         drive_length = self.spin_length_reference(self.spin_enabled or spinning)
         self.commanded_length = ref.length if climbing or jumping else drive_length
-        landing = self.phase == Phase.JUMP_LAND
-        if landing:
+        if self.phase == Phase.JUMP_LAND:
             self.commanded_length = self.nominal_length + LANDING_EXTENSION
-        stiffness = LANDING_STIFFNESS if landing else 1750.
-        damping = LANDING_DAMPING if landing else 65.
-        if climb and climbing:
-            stiffness, damping = climb.config.leg_k, climb.config.leg_d
-        thrust = 95. if self.phase == Phase.JUMP_EXTEND else 0.
-        radial_force = (stiffness * (self.commanded_length - lengths) - damping * length_rate
-                        + gravity_support + thrust - roll_force * SIDE).clip(-160., 300.)
+        radial_feedforward = gravity_support - roll_force * SIDE
+        if (climb and climbing) or spinning or self.spin_preparing:
+            self.length_feedback.previous_length = None
+            stiffness, damping = ((climb.config.leg_k, climb.config.leg_d)
+                                  if climb and climbing else (1750., 65.))
+            radial_force = (stiffness * (self.commanded_length - lengths) - damping * length_rate
+                            + radial_feedforward).clip(-160., 300.)
+        else:
+            wrapped = pairs - np.round(pairs.mean(axis=1, keepdims=True) / math.tau) * math.tau
+            centers, feedback_valid = self.map.forward(wrapped)
+            valid = valid and feedback_valid
+            if valid:
+                encoder_length = float(np.linalg.norm(centers[:, XZ] - self.hip, axis=1).mean())
+                length_m, rate_mps = self.length_feedback.update(encoder_length, FEEDBACK_DT)
+                gains = PROFILES[DEFAULT_PROFILE].gains(self.phase)
+                _, force = gains.force(self.commanded_length, length_m, rate_mps)
+                radial_force = force + radial_feedforward
+            else:
+                self.length_feedback.previous_length = None
+                radial_force = np.zeros(2)
         if climb and climb.on_wall:
             radial_force += climb.config.wall_radial_bias
         virtual = radial * radial_force[:, None] + tangent * leg_pitch[:, None]
