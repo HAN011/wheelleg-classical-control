@@ -25,13 +25,15 @@ class LegLengthPD:
     push: CascadeGains
 
     def gains(self, phase: Phase) -> CascadeGains:
-        return self.push if phase == Phase.JUMP_EXTEND else self.drive
+        if phase in (Phase.JUMP_EXTEND, Phase.JUMP_AIR_TUCK):
+            return self.push
+        return self.drive
 
 
 DEFAULT_PROFILE = 'h7-cascade'
 PROFILES = {DEFAULT_PROFILE: LegLengthPD(
     drive=CascadeGains(length_kp=10., rate_limit_mps=1.5, rate_kp=150., force_limit_n=500.),
-    push=CascadeGains(length_kp=50., rate_limit_mps=50., rate_kp=200., force_limit_n=500.),
+    push=CascadeGains(length_kp=87., rate_limit_mps=50., rate_kp=80., force_limit_n=500.),
 )}
 
 
