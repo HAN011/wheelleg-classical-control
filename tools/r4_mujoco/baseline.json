@@ -1,7 +1,7 @@
 {
-  "baseline_id": "csl-r4-classical-mujoco-1ms-h7-jump-20261206",
-  "parent_baseline_id": "csl-r4-classical-mujoco-1ms-preload-ramp-20261206",
-  "parent_manifest_sha256": "e2e5b067f39636d4548876d1d64fa80f738cdd53ca53f4a2bbe022a1b2cca007",
+  "baseline_id": "csl-r4-classical-mujoco-1ms-planned-spin-exit-20261206",
+  "parent_baseline_id": "csl-r4-classical-mujoco-1ms-h7-jump-20261206",
+  "parent_manifest_sha256": "0849bba5fa3d43abecccc1007e3ff61dba3c33f4df9e6534e6c4816c2b2efde9",
   "runtime": {
     "python": "3.12.15",
     "mujoco": "4.1.0",
@@ -19,7 +19,7 @@
     "replay_entry": "evaluate_climb20.py"
   },
   "asset_manifest": "ASSETS.sha256",
-  "controller_commit": "c502693663c58ba38f51800aadcea6cf4f4a2934",
+  "controller_commit": "087351953a9cdbd9b8d28874ab64eff2839670c1",
   "jump": {
     "preload_length_m": 0.196,
     "preload_ramp_s": 0.18,
@@ -47,6 +47,20 @@
       "receipt": "validation/verification.json",
       "receipt_sha256": "35f230e95dc43d3851dc53bc617f7a57b4bb374fc64bc0b4969dba1e440ed1e1",
       "cases": 12
+    }
+  },
+  "spin": {
+    "target_speed_rpm": 90,
+    "exit_mode": "planned_gimbal_alignment",
+    "comparison_commit": "b3b9a3509c7d734faec4ccc2ecd134f8f8f9cb15",
+    "replay_entry": "evaluate_spin90.py",
+    "acceptance": {
+      "receipt": "validation/spin_exit/verification.json",
+      "receipt_sha256": "2d350c75bd050f3744c36df26ddb77208801ea93583e021f09dfdf2393fbf301",
+      "benchmark": "validation/spin_exit/evaluate.py",
+      "benchmark_sha256": "5b51af3be4389de4186d87022445359f5e0c04fe18b2003b2ff5052667c37278",
+      "paired_cases": 32,
+      "phase_grid_cases": 36
     }
   }
 }
