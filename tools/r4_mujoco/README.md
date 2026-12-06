@@ -19,4 +19,13 @@ Replay the nominal 20 cm case with the same controller, or specify a fixed start
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -B evaluate_climb20.py
 ```
 
-The climb snapshot reaches and parks on the deck in the nominal case. The replay records a chassis impact during the climb and a VMC domain exit at an initial yaw of −1°. The replay reports the deck support interval and final speed using the experiment's parking criterion.
+The 20 cm candidate uses the normal LQR in all four stages. The wheel-to-step gap
+triggers contact approach, sustained load on both wheels starts tuck, and
+sustained deck support with centered wheels starts restand. The tuck reference
+includes the riser, nosing and tread. Restand extends to nominal height and
+commands zero speed. Both wheels must remain supported while leg length,
+attitude, linear and angular speeds meet the settling thresholds for 0.50 s.
+
+The nominal replay enters tuck but reports sustained loss of bilateral contact
+before reaching the tread. The replay reports recovery time from first deck
+support to the beginning of the successful settling window when available.
