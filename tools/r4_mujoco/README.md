@@ -11,7 +11,7 @@ sha256sum --quiet -c ASSETS.sha256
 bash launch_play.sh
 ```
 
-Press **P** to run, let the robot settle on its wheels, and press **C** to place a 20 cm step ahead of the current heading and start the climb. The controls also include **W/S** for drive, **A/D** to aim the gimbal in follow mode or strafe while spinning, **E/Q** for height, **J** for jump, **F** for the 90 rpm spin, **Space** to cancel the climb, and **R** to reset. In follow mode, the chassis aligns its forward axis with the measured gimbal heading. Exiting spin brakes the chassis before restoring alignment to the held gimbal heading. Run the launcher with --legacy-step to use the 2 cm climb.
+Press **P** to run, let the robot settle on its wheels, and press **C** to place a 20 cm step ahead of the current heading and start the climb. The controls also include **W/S** for drive, **A/D** to aim the gimbal in follow mode or strafe while spinning, **E/Q** for height, **J** for jump, **F** for the 90 rpm spin, **Space** to cancel the climb, and **R** to reset. In follow mode, the chassis aligns its forward axis with the measured gimbal heading. Press **F** again to return to follow. The controller uses the measured chassis heading and yaw rate to select an intercept of the held gimbal heading and brake into alignment. The drive command resumes once the yaw error and yaw rate have settled. Run the launcher with --legacy-step to use the 2 cm climb.
 
 Replay the nominal 20 cm case with the same controller, or specify a fixed starting yaw or step distance.
 

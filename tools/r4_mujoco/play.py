@@ -140,7 +140,7 @@ def play(sim, status):
                 elif sim.machine.mode == Mode.SPIN_CONTROL:
                     mode = 'Spin'
                 elif sim.machine.mode == Mode.SPIN_STOP:
-                    mode = 'Spin stopping'
+                    mode = 'Aligning chassis to gimbal'
                 else:
                     mode = sim.phase.name.replace('_', ' ').title() if sim.phase.value else 'Drive'
                 if sim.climb20 and sim.maneuver == Maneuver.CLIMB:
@@ -188,6 +188,7 @@ def play(sim, status):
                     motion_key_mps=target, reference_mps=sim.speed_ref, actual_mps=sim.actual,
                     turn_command_rad_s=turn, turn_ref_rad_s=sim.yaw_rate_ref, yaw_rate_rad_s=sim.yaw_rate,
                     yaw_deg=math.degrees(sim.yaw), lift_command=lift,
+                    spin_exit_error_deg=(None if sim.spin_exit is None else math.degrees(sim.spin_exit.error)),
                     yaw_target_rpm=sim.yaw_rate_ref * 60 / math.tau,
                     yaw_actual_rpm=sim.yaw_rate * 60 / math.tau,
                     planar_actual_mps=world_speed, spin_planar_target_mps=world_speed_ref,

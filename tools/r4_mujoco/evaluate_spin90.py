@@ -82,14 +82,23 @@ def run(case, request_only):
                   peak_nonwheel_n=sim.peak_nonwheel, peak_closure_mm=1000. * sim.peak_closure,
                   gimbal_aim_error_deg=math.degrees(sim.gimbal_aim_error))
     sim.toggle_spin()
-    for _ in range(3500):
+    aligned_since = None
+    for tick in range(3500):
         sim.advance(0.)
         assert sim.balance_stop is None, (case, 'exit', sim.balance_stop)
+        alignment = math.degrees(math.remainder(sim.gimbal_yaw - sim.yaw, math.tau))
+        if sim.machine.mode == Mode.FOLLOW and abs(alignment) < 2. and abs(sim.yaw_rate) < .25:
+            if aligned_since is None:
+                aligned_since = (tick + 1) * dt
+        else:
+            aligned_since = None
     report['exit_yaw_rpm'] = sim.yaw_rate * 60. / math.tau
     report['exit_follow'] = sim.machine.mode == Mode.FOLLOW
+    report['exit_alignment_deg'] = alignment
+    report['exit_settling_s'] = aligned_since
     if not request_only:
         assert abs(report['yaw_rpm_mean'] - TARGET_RPM) < 1., report
-        assert report['exit_follow'] and abs(report['exit_yaw_rpm']) < 2.5, report
+        assert aligned_since is not None and aligned_since < 2., report
         assert report['peak_nonwheel_n'] == 0 and report['invalid_vmc_ticks'] == 0, report
         if np.any(target):
             assert report['along_speed_mps'] > .13 and report['speed_rms_mps'] < .12, report

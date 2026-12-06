@@ -11,6 +11,7 @@ from build_model import (ASSET, CONFIG, DT, FEEDBACK_DT, MODEL, ROOT,
 from climb20 import Climb20, DECK_HOLD_S, PARK_SPEED, load_step_model
 from h7_modes import Command, Maneuver, Mode, ModeController, Phase, Sensors
 from leg_length_pd import DEFAULT_PROFILE, PROFILES, LegLengthFeedback
+from spin_exit import SpinExit
 
 
 LEG = np.array([0, 1, 3, 4])
@@ -45,6 +46,7 @@ SPIN_MAX_LENGTH = .260
 SPIN_ENTRY_LENGTH_MARGIN = .006
 SPIN_ENTRY_SPEED = .22
 SPIN_MOVE_YAW_FRACTION = .80
+SPIN_EXIT_LEG_YAW_GAIN = 3.5
 LENGTH_RATE = .04
 LENGTH_RANGE = (.175, .315)
 LANDING_EXTENSION = .025
@@ -225,6 +227,7 @@ class R4:
         self.spin_translation_ready = False
         self.spin_translation_weight = 0.
         self.spin_yaw_trim = 0.
+        self.spin_exit = None
         self.gimbal_target = None
         self.gimbal_aim_error = 0.
         self.gimbal_yaw = 0.
@@ -300,6 +303,9 @@ class R4:
             self.position_ref = self.distance
             self.speed_ref = self.actual
         if self.spin_enabled:
+            if self.spin_exit is not None:
+                self.machine.spin_rate = self.yaw_rate
+                self.spin_exit = None
             self.spin_heading = self.yaw
             self.gimbal_yaw_rate_ref = 0.
             self.spin_xy_position_ref[:] = self.data.xpos[self.root, :2]
@@ -327,7 +333,8 @@ class R4:
     def start_maneuver(self, maneuver, drive_direction=0, *, jump_speed_mps=None, climb_pose=None):
         if self.balance_stop:
             return
-        if (self.maneuver != Maneuver.NONE or self.spin_enabled or self.machine.mode == Mode.SPIN_STOP
+        if (self.maneuver != Maneuver.NONE or self.spin_enabled
+                or self.machine.mode in (Mode.SPIN_CONTROL, Mode.SPIN_STOP)
                 or not self.ever_supported or self.airborne or not np.all(self.wheel_support > 3.)):
             self.maneuver_result = 'Maneuver requires grounded drive mode'
             return
@@ -385,7 +392,10 @@ class R4:
                           tuple(self.wheel_support > 3.), obstruction, self.on_step)
         spin_active = self.spin_enabled and not self.spin_preparing
         preparing_or_spinning = self.spin_enabled
-        command = Command(mode=Mode.SPIN_CONTROL if spin_active else Mode.FOLLOW,
+        mode = Mode.SPIN_CONTROL if spin_active else Mode.FOLLOW
+        if self.spin_exit is not None:
+            mode = Mode.SPIN_STOP
+        command = Command(mode=mode,
                           maneuver=self.maneuver, speed=0. if preparing_or_spinning else target,
                           spin_rate=SPIN_RATE, lateral_speed=0.,
                           yaw=self.gimbal_yaw,
@@ -481,6 +491,7 @@ class R4:
             self.spin_preparing = False
             self.spin_translation_ready = False
             self.spin_yaw_trim = 0.
+            self.spin_exit = None
             self.gimbal_target = None
             self.gimbal_target_yaw = None
             self.gimbal_yaw_rate_ref = 0.
@@ -554,6 +565,18 @@ class R4:
             target = turn = 0.
         if climb:
             self.leg_length_ref = self.nominal_length
+        if not self.spin_enabled and self.machine.mode in (Mode.SPIN_CONTROL, Mode.SPIN_STOP):
+            # Differentiate the world heading of the chassis forward axis.
+            yaw_rate_world = ((rot[2, 1] * omega[1] + rot[2, 2] * omega[2])
+                              / (rot[0, 0] ** 2 + rot[1, 0] ** 2))
+            if self.spin_exit is None:
+                torque = float(-np.mean(d.ctrl[WHEEL] * self.wheel_sign * SIDE))
+                self.spin_exit = SpinExit(self.yaw, yaw_rate_world, self.gimbal_target_yaw,
+                                          torque, self.spin_translation_weight)
+            supported = not self.airborne and bool(np.all(self.wheel_support > 3.))
+            exit_rate_ref = self.spin_exit.update(self.yaw, yaw_rate_world, supported, FEEDBACK_DT)
+            if self.spin_exit.aligned:
+                self.spin_exit = None
         ref = self.maneuver_reference(target, turn, lengths, swing)
         spinning = ref.mode in (Mode.SPIN_CONTROL, Mode.SPIN_STOP)
         climbing = self.phase in (Phase.CLIMB_DETECT, Phase.CLIMB_EXTEND,
@@ -571,7 +594,10 @@ class R4:
         if spinning or climbing or jumping:
             limit = climb.config.position_limit if climb else .25
             self.position_ref = self.distance + float(np.clip(self.position_ref - self.distance, -limit, limit))
-        if spinning:
+        if self.spin_exit is not None:
+            self.yaw_ref = self.yaw
+            self.yaw_rate_ref = exit_rate_ref
+        elif spinning:
             self.yaw_ref = self.yaw
             self.yaw_rate_ref = ref.yaw_rate
         elif climbing or jumping:
@@ -648,6 +674,15 @@ class R4:
             output[:2] += self.spin_yaw_trim * SIDE
         else:
             self.spin_yaw_trim = 0.
+        if self.spin_exit is not None and not self.airborne:
+            # Preserve longitudinal wheel effort and reserve only the remaining torque for yaw.
+            limit = float(self.bounds[WHEEL].min())
+            common = float(np.clip(output[:2].mean(), -limit, limit))
+            yaw_margin = limit - abs(common)
+            differential = float(np.clip(self.spin_exit.torque, -yaw_margin, yaw_margin))
+            output[:2] = common + differential * SIDE
+            # Coordinate the leg moments with the differential wheel effort.
+            output[2:] += SPIN_EXIT_LEG_YAW_GAIN * differential * SIDE
         wheel_effort = (-.6 * dq[WHEEL]).clip(-4., 4.) if self.airborne else -output[:2].clip(-5., 5.) * self.wheel_sign
         split_error = swing[1] - swing[0]
         split_rate = swing_rate[0] - swing_rate[1]
