@@ -5,6 +5,7 @@ import math
 
 
 JUMP_PRELOAD_LENGTH = .196
+JUMP_PRELOAD_RAMP_S = .180
 JUMP_EXTENSION_LENGTH = .342
 
 
@@ -100,6 +101,7 @@ class ModeController:
         self.completed_climb = False
         self.completed_jump = False
         self.jump_lifted = False
+        self.jump_preload_start_length = nominal_length
         self.fly_landing_timer = 0.
 
     def transition(self, phase):
@@ -170,6 +172,7 @@ class ModeController:
                 self.pending = Maneuver.MOVING_JUMP
                 self.completed_jump = False
                 self.jump_lifted = False
+                self.jump_preload_start_length = leg_length
                 self.transition(Phase.JUMP_CONTRACT)
         self.last_maneuver = command.maneuver
         active_phase = self.phase
@@ -197,8 +200,12 @@ class ModeController:
                 self.transition(Phase.READY)
         elif self.pending == Maneuver.MOVING_JUMP:
             if active_phase == Phase.JUMP_CONTRACT:
-                leg_length = JUMP_PRELOAD_LENGTH
-                if max(sensors.lengths) < leg_length + .012 or self.phase_age > .30:
+                elapsed = self.phase_age - self.dt
+                progress = min(1., elapsed / JUMP_PRELOAD_RAMP_S)
+                leg_length = self.jump_preload_start_length + progress * (
+                    JUMP_PRELOAD_LENGTH - self.jump_preload_start_length)
+                preload_ready = progress == 1. and max(sensors.lengths) < JUMP_PRELOAD_LENGTH + .012
+                if preload_ready or self.phase_age > .30:
                     self.transition(Phase.JUMP_EXTEND)
             elif active_phase == Phase.JUMP_EXTEND:
                 leg_length = JUMP_EXTENSION_LENGTH
