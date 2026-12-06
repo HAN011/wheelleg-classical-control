@@ -164,10 +164,10 @@ class Climb20:
 
         prior_phase_age = elapsed
         elapsed = now - self.stage_time
-        phase, gain = Phase.CLIMB_DETECT, 'climb'
+        phase = Phase.CLIMB_DETECT
         if self.stage == 'approach':
             self.reference = (p.speed, sim.nominal_length, 0., 0.)
-            phase, gain = Phase.READY, 'normal'
+            phase = Phase.READY
         elif self.stage == 'extend':
             self.reference = self.blend((p.speed, p.high, 0., math.radians(p.pitch_deg)), elapsed, p.extend_s)
         elif self.stage == 'rear_swing':
@@ -187,7 +187,6 @@ class Climb20:
             self.reference = self.blend((p.switch_v, p.edge_length, 0., 0.), elapsed, .14)
             self.wheel_effort = p.edge_push
         else:
-            gain = 'normal'
             if self.stage == 'restand':
                 self.reference = self.blend((p.switch_v, sim.nominal_length, 0., 0.), elapsed, p.restand_s)
             else:
@@ -196,4 +195,4 @@ class Climb20:
             sim.position_ref = sim.distance + float(np.clip(sim.position_ref - sim.distance, -.06, .06))
 
         speed, length, swing, pitch = self.reference
-        return Reference(Mode.FOLLOW, phase, gain, speed, 0., 0., pitch, -swing, length, False, False)
+        return Reference(Mode.FOLLOW, phase, 'normal', speed, 0., 0., pitch, -swing, length, False, False)
