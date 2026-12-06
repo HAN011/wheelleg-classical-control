@@ -153,23 +153,24 @@ def play(sim, status):
                 telemetry = (
                     f'{mode}\n'
                     f'{speed_label}\n'
-                    f'Turn ref / actual  {sim.yaw_rate_ref * 60 / math.tau:+.1f} / '
+                    f'Chassis yaw rate ref / actual  {sim.yaw_rate_ref * 60 / math.tau:+.1f} / '
                     f'{sim.yaw_rate * 60 / math.tau:+.1f} rpm\n'
                     f'Leg ref / actual  {sim.commanded_length * 100:.1f} / {sim.leg_length * 100:.1f} cm'
                     f'  [{LENGTH_RANGE[0] * 100:g}-{LENGTH_RANGE[1] * 100:g}]\n'
                     f'{sim.maneuver_result}'
                 )
-                if sim.gimbal_target is not None:
+                if sim.gimbal_target_yaw is not None:
                     telemetry += (
                         f'\nGimbal world yaw  {math.degrees(sim.gimbal_yaw):+.1f} deg'
-                        f'  |  aim error  {math.degrees(sim.gimbal_aim_error):.2f} deg'
+                        f'  |  target  {math.degrees(sim.gimbal_target_yaw):+.1f} deg'
+                        f'  |  chassis offset  {math.degrees(math.remainder(sim.gimbal_yaw - sim.yaw, math.tau)):+.1f} deg'
                     )
                 if sim.balance_stop:
                     telemetry = f'Balance stopped | {sim.balance_stop}\nPress R to reset'
                 mj.mjr_overlay(mj.mjtFontScale.mjFONTSCALE_150, mj.mjtGridPos.mjGRID_TOPLEFT,
                                viewport, fault or telemetry, '', context)
                 mj.mjr_overlay(mj.mjtFontScale.mjFONTSCALE_150, mj.mjtGridPos.mjGRID_BOTTOMLEFT, viewport,
-                               'W/S or Up/Down  Drive      A/D or Left/Right  Turn\n'
+                               'W/S or Up/Down  Drive      A/D or Left/Right  Aim / spin strafe\n'
                                'E/Q  Raise / lower      F  Spin + gimbal lock\n'
                                f'J  Jump      {climb_key_hint}\n'
                                'P  Run / pause      Space  Stop drive / turn      R  Reset      Esc  Exit', '', context)
@@ -192,7 +193,8 @@ def play(sim, status):
                     planar_actual_mps=world_speed, spin_planar_target_mps=world_speed_ref,
                     leg_applied_ref_m=sim.commanded_length,
                     gimbal_locked=sim.gimbal_target is not None, gimbal_yaw_deg=math.degrees(sim.gimbal_yaw),
-                    gimbal_target_yaw_deg=math.degrees(sim.gimbal_target_yaw),
+                    gimbal_target_yaw_deg=(None if sim.gimbal_target_yaw is None
+                                           else math.degrees(sim.gimbal_target_yaw)),
                     gimbal_aim_error_deg=math.degrees(sim.gimbal_aim_error),
                     leg_ref_m=sim.commanded_length, leg_actual_m=sim.leg_length,
                     pitch_deg=math.degrees(sim.pitch), encoder_distance_m=sim.distance,

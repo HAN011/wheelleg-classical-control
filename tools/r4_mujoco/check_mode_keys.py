@@ -1,5 +1,6 @@
 import ctypes as c
 import json
+import math
 from pathlib import Path
 import subprocess
 import sys
@@ -91,7 +92,7 @@ wait_for(lambda s: s["maneuver_result"] == "Jump complete", "jump")
 reset()
 start()
 tap("c")
-wait_for(lambda s: s["maneuver_result"] == "Climb complete" and s["both_wheels_on_step"], "climb")
+wait_for(lambda s: s["maneuver_result"] == "Climb complete" and s["both_wheels_on_step"], "climb", timeout=24)
 reset()
 start()
 key("q", True)
@@ -120,5 +121,17 @@ finally:
     key("q", False)
 tap("f")
 wait_for(lambda s: s["mode"] == "FOLLOW" and abs(s["yaw_rate_rad_s"]) < .25
-         and not s["gimbal_locked"], "spin exit releases aim", timeout=24)
+         and not s["gimbal_locked"] and s["gimbal_target_yaw_deg"] == target_yaw
+         and abs(math.remainder(s["yaw_deg"] - s["gimbal_yaw_deg"], 360.)) < 2.,
+         "spin exit aligns chassis to held aim", timeout=24)
+key("a", True)
+try:
+    wait_for(lambda s: math.remainder(s["gimbal_target_yaw_deg"] - target_yaw, 360.) > 25.,
+             "follow key moves gimbal target")
+finally:
+    key("a", False)
+wait_for(lambda s: abs(s["turn_command_rad_s"]) < .01
+         and abs(math.remainder(s["gimbal_target_yaw_deg"] - s["gimbal_yaw_deg"], 360.)) < 1.
+         and abs(math.remainder(s["yaw_deg"] - s["gimbal_yaw_deg"], 360.)) < 2.,
+         "chassis follows the new gimbal aim")
 reset()

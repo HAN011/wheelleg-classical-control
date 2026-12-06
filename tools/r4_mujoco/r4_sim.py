@@ -227,7 +227,9 @@ class R4:
         self.spin_yaw_trim = 0.
         self.gimbal_target = None
         self.gimbal_aim_error = 0.
-        self.gimbal_yaw = self.gimbal_target_yaw = 0.
+        self.gimbal_yaw = 0.
+        self.gimbal_target_yaw = None
+        self.gimbal_yaw_rate_ref = 0.
         self.maneuver = Maneuver.NONE
         self.maneuver_result = ''
         self.maneuver_since = 0.
@@ -294,11 +296,12 @@ class R4:
         if self.balance_stop or self.maneuver != Maneuver.NONE:
             return
         self.spin_enabled = not self.spin_enabled
-        self.spin_heading = self.yaw
         if not self.spin_enabled:
             self.position_ref = self.distance
             self.speed_ref = self.actual
         if self.spin_enabled:
+            self.spin_heading = self.yaw
+            self.gimbal_yaw_rate_ref = 0.
             self.spin_xy_position_ref[:] = self.data.xpos[self.root, :2]
             self.spin_xy_velocity_ref.fill(0.)
             self.spin_xy_velocity[:] = self.data.qvel[:2]
@@ -308,6 +311,12 @@ class R4:
                 self.spin_height_override = self.commanded_length
             self.spin_translation_weight = 0.
             self.gimbal_target = self.data.xmat[self.gimbal_bodies[1], ::3].copy()
+            if self.gimbal_target_yaw is None:
+                self.gimbal_target_yaw = math.atan2(self.gimbal_target[1], self.gimbal_target[0])
+            else:
+                horizontal = np.hypot(*self.gimbal_target[:2])
+                self.gimbal_target[:2] = horizontal * np.array(
+                    [math.cos(self.gimbal_target_yaw), math.sin(self.gimbal_target_yaw)])
 
     def stop_maneuvers(self):
         if self.spin_enabled:
@@ -379,7 +388,7 @@ class R4:
         command = Command(mode=Mode.SPIN_CONTROL if spin_active else Mode.FOLLOW,
                           maneuver=self.maneuver, speed=0. if preparing_or_spinning else target,
                           spin_rate=SPIN_RATE, lateral_speed=0.,
-                          yaw=self.spin_heading if self.spin_enabled else self.maneuver_heading,
+                          yaw=self.gimbal_yaw,
                           leg_length=self.leg_length_ref)
         ref = self.machine.step(command, sensors)
         self.phase = ref.phase
@@ -473,6 +482,8 @@ class R4:
             self.spin_translation_ready = False
             self.spin_yaw_trim = 0.
             self.gimbal_target = None
+            self.gimbal_target_yaw = None
+            self.gimbal_yaw_rate_ref = 0.
             self.maneuver = Maneuver.NONE
             self.compensation.fill(0.)
             for request in self.request_history:
@@ -488,6 +499,8 @@ class R4:
         self.pitch = math.atan2(gravity[0], -gravity[2])
         self.roll = math.atan2(-gravity[1], -gravity[2])
         self.yaw = math.atan2(rot[1, 0], rot[0, 0])
+        aim = d.xmat[self.gimbal_bodies[1], ::3]
+        self.gimbal_yaw = math.atan2(aim[1], aim[0])
         self.check_balance_boundary(rot, xyz)
         if self.balance_stop:
             self.speed_ref = self.yaw_rate_ref = 0.
@@ -558,7 +571,6 @@ class R4:
         if spinning or climbing or jumping:
             limit = climb.config.position_limit if climb else .25
             self.position_ref = self.distance + float(np.clip(self.position_ref - self.distance, -limit, limit))
-        previous_yaw_rate = self.yaw_rate_ref
         if spinning:
             self.yaw_ref = self.yaw
             self.yaw_rate_ref = ref.yaw_rate
@@ -566,10 +578,17 @@ class R4:
             self.yaw_ref = self.maneuver_heading
             self.yaw_rate_ref = 0.
         else:
-            self.yaw_rate_ref += float(np.clip(turn - self.yaw_rate_ref,
-                                               -TURN_RAMP * FEEDBACK_DT, TURN_RAMP * FEEDBACK_DT))
-            self.yaw_ref = math.remainder(
-                self.yaw_ref + (previous_yaw_rate + self.yaw_rate_ref) * FEEDBACK_DT / 2, math.tau)
+            self.yaw_ref = ref.yaw
+            self.yaw_rate_ref = 0.
+            self.gimbal_target = None
+            if self.gimbal_target_yaw is None:
+                self.gimbal_target_yaw = self.gimbal_yaw
+            previous_rate = self.gimbal_yaw_rate_ref
+            self.gimbal_yaw_rate_ref += float(np.clip(turn - previous_rate,
+                                                      -TURN_RAMP * FEEDBACK_DT, TURN_RAMP * FEEDBACK_DT))
+            self.gimbal_target_yaw = math.remainder(
+                self.gimbal_target_yaw + (previous_rate + self.gimbal_yaw_rate_ref) * FEEDBACK_DT / 2,
+                math.tau)
         yaw_error = math.remainder(self.yaw - self.yaw_ref, math.tau)
         swing_error = swing + (ref.swing if climbing else 0.)
         pitch_ref = ref.pitch if (spinning or climbing) else 0.
@@ -718,21 +737,23 @@ class R4:
         anchors = d.xanchor[self.gimbal_joints]
         speed = d.qvel[self.gimbal]
         aim = d.xmat[pitch_body, ::3]  # M_link2 points along its local +X.
-        self.gimbal_yaw = math.atan2(aim[1], aim[0])
-        if (not self.spin_enabled and self.machine.mode != Mode.SPIN_STOP
-                and max(abs(self.yaw_rate_ref), abs(self.yaw_rate)) < .15):
-            self.gimbal_target = None
-
         pitch_moment = np.cross(d.xipos[pitch_body] - anchors[1],
                                 m.body_mass[pitch_body] * m.opt.gravity)
         pitch_gravity = -pitch_moment @ axes[1]
         if self.gimbal_target is None:
-            self.gimbal_target_yaw = self.gimbal_yaw
+            pitch_effort = -20. * d.qpos[self.pitch_q] - .75 * speed[1] + pitch_gravity
+            yaw_effort = -2. * speed[0]
             self.gimbal_aim_error = 0.
-            torque = [-2. * speed[0], -20. * d.qpos[self.pitch_q] - .75 * speed[1] + pitch_gravity]
+            if self.gimbal_target_yaw is not None:
+                yaw_error = math.remainder(self.gimbal_target_yaw - self.gimbal_yaw, math.tau)
+                self.gimbal_aim_error = abs(yaw_error)
+                yaw_rate = (base_omega_world + speed @ axes)[2]
+                yaw_moment = np.cross(d.subtree_com[yaw_body] - anchors[0],
+                                      m.body_subtreemass[yaw_body] * m.opt.gravity)
+                yaw_effort = 25. * yaw_error + 2. * (self.gimbal_yaw_rate_ref - yaw_rate) - yaw_moment @ axes[0]
+            torque = [yaw_effort, pitch_effort]
         else:
             target = self.gimbal_target
-            self.gimbal_target_yaw = math.atan2(target[1], target[0])
             rotation_error = np.cross(aim, target)
             self.gimbal_aim_error = math.atan2(np.linalg.norm(rotation_error), aim @ target)
             omega = base_omega_world + speed @ axes
