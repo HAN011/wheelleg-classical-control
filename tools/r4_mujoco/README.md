@@ -27,6 +27,10 @@ includes the riser, nosing and tread. Restand extends to nominal height and
 commands zero speed. Both wheels must remain supported while leg length,
 attitude, linear and angular speeds meet the settling thresholds for 0.50 s.
 
-The nominal replay exercises both PD portions of tuck and reports sustained
-loss of bilateral contact before reaching the tread. The replay reports recovery time from first deck
-support to the beginning of the successful settling window when available.
+The contact approach targets 28° of rearward leg swing. The tuck reference
+uses 84 ms for the first portion and 64 ms for the second. Deck support and
+wheel position can extend the actual PD phase before restand.
+
+The replay reports recovery time from first deck support to the beginning
+of the successful settling window. Use `--yaw-deg` to replay the acceptance
+cases at −1°, −0.5°, 0°, +0.5° and +1°.

@@ -50,6 +50,11 @@ class Climb20Config:
     restand_s: float
     leg_k: float
     leg_d: float
+    tuck_leg_k: float | None = None
+    tuck_leg_d: float | None = None
+    tuck_swing_k: float = 40.
+    tuck_swing_d: float = 2.
+    tuck_knot_fraction: float = TUCK_KNOT_FRACTION
 
 
 def load_step_model(path):
@@ -142,13 +147,13 @@ class Climb20:
         tucked_z = start_z - p.tuck_lower
         centered_z = STEP_HEIGHT + radius + p.centered_length
 
-        if fraction < TUCK_KNOT_FRACTION:
-            u = smooth(fraction / TUCK_KNOT_FRACTION)
+        if fraction < p.tuck_knot_fraction:
+            u = smooth(fraction / p.tuck_knot_fraction)
             distance = u * to_tuck
             body_x = start_x + (tucked_x - start_x) * u
             body_z = start_z + (tucked_z - start_z) * u
         else:
-            u = smooth((fraction - TUCK_KNOT_FRACTION) / (1. - TUCK_KNOT_FRACTION))
+            u = smooth((fraction - p.tuck_knot_fraction) / (1. - p.tuck_knot_fraction))
             distance = to_tuck + (to_center - to_tuck) * u
             body_x = tucked_x + (p.deck_center - tucked_x) * u
             body_z = tucked_z + (centered_z - tucked_z) * u

@@ -613,7 +613,8 @@ class R4:
             forward = 24. * (error[8] - lean) + 2.4 * error[9]
             steer = 2. * error[2] + .25 * error[3]
             wheel = -(forward + SIDE * steer)
-            swing_effort = 40. * error[[4, 6]] + 2. * error[[5, 7]]
+            swing_effort = (climb.config.tuck_swing_k * error[[4, 6]]
+                            + climb.config.tuck_swing_d * error[[5, 7]])
             output = np.r_[wheel, swing_effort]
         else:
             gain_lengths = np.clip(lengths, *self.length_range)
@@ -666,6 +667,11 @@ class R4:
         damping = LANDING_DAMPING if landing else 65.
         if climb and climbing:
             stiffness, damping = climb.config.leg_k, climb.config.leg_d
+            if self.phase == Phase.CLIMB_CONTRACT:
+                if climb.config.tuck_leg_k is not None:
+                    stiffness = climb.config.tuck_leg_k
+                if climb.config.tuck_leg_d is not None:
+                    damping = climb.config.tuck_leg_d
         thrust = 95. if self.phase == Phase.JUMP_EXTEND else 0.
         radial_force = (stiffness * (self.commanded_length - lengths) - damping * length_rate
                         + gravity_support + thrust - roll_force * SIDE).clip(-160., 300.)
