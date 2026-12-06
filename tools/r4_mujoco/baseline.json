@@ -1,7 +1,7 @@
 {
-  "baseline_id": "csl-r4-classical-mujoco-1ms-preload-ramp-20261206",
-  "parent_baseline_id": "csl-r4-classical-mujoco-1ms-climb20-20261206",
-  "parent_manifest_sha256": "06f8c60b6ceeb4f4f8ca6347c231e28947b554e644c7b43e8749c9a8aba1ab3e",
+  "baseline_id": "csl-r4-classical-mujoco-1ms-h7-jump-20261206",
+  "parent_baseline_id": "csl-r4-classical-mujoco-1ms-preload-ramp-20261206",
+  "parent_manifest_sha256": "e2e5b067f39636d4548876d1d64fa80f738cdd53ca53f4a2bbe022a1b2cca007",
   "runtime": {
     "python": "3.12.15",
     "mujoco": "4.1.0",
@@ -18,5 +18,35 @@
     "width_m": 1.0,
     "replay_entry": "evaluate_climb20.py"
   },
-  "asset_manifest": "ASSETS.sha256"
+  "asset_manifest": "ASSETS.sha256",
+  "controller_commit": "c502693663c58ba38f51800aadcea6cf4f4a2934",
+  "jump": {
+    "preload_length_m": 0.196,
+    "preload_ramp_s": 0.18,
+    "extension_length_m": 0.353,
+    "cascade": {
+      "drive": {
+        "length_kp": 10.0,
+        "rate_limit_mps": 1.5,
+        "rate_kp": 150.0,
+        "force_limit_n": 500.0
+      },
+      "jump": {
+        "length_kp": 84.0,
+        "rate_limit_mps": 50.0,
+        "rate_kp": 80.0,
+        "force_limit_n": 500.0
+      },
+      "jump_gain_phases": [
+        "JUMP_EXTEND",
+        "JUMP_AIR_TUCK"
+      ]
+    },
+    "replay_entry": "evaluate_jump_baseline.py",
+    "acceptance": {
+      "receipt": "validation/verification.json",
+      "receipt_sha256": "35f230e95dc43d3851dc53bc617f7a57b4bb374fc64bc0b4969dba1e440ed1e1",
+      "cases": 12
+    }
+  }
 }
