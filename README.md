@@ -1,146 +1,82 @@
-# Wheeled-Legged RL
+# R4 轮腿底盘传统控制基线（Classical Control）
 
-面向轮腿底盘的强化学习训练仓库，基于 **Isaac Sim + Isaac Lab**，提供 PPO 训练、仿真评测和 ONNX 导出。
+本仓库存放轮腿机器人 **R4** 的传统控制基线实现与演示视频，涵盖 **MuJoCo** 与 **Isaac Sim (PhysX)** 两个仿真平台的 **1 ms（1000 Hz）闭环控制器**，支持平地行驶、云台跟随、90 rpm 小陀螺及规划退出、双层腿长跳跃与 20 cm 接触式登阶。
 
-同时在开发基于历史观测的 **Transformer 控制策略**，相关网络与训练实现见 [transformer_rl](https://github.com/Yukikaze2233/transformer_rl)。
+## 演示视频
 
-## 功能
+### 1. MuJoCo 1 ms 传统控制集成基线
+- 演示视频：[r4-integrated-function-demo.mp4](https://github.com/HAN011/wheelleg-classical-control/blob/integration/r4-classical-mujoco/r4-integrated-function-demo.mp4)（所在分支：`integration/r4-classical-mujoco`）
+- 展示内容：云台跟随、平地行驶、90 rpm 小陀螺蹲起与旋转中平动、规划航向退出、跳跃及 20 cm 登阶。
 
-- **运动训练**：平地行进、前后加减速、停车换向、原地旋转和站高控制。
-- **混合课程**：固定工况复习、连续命令、停走序列、非稳态接稳和小型粗糙地形。
-- **恢复接管**：姿态判断与自起轨迹衔接同一个策略，脚本和混合控制区间排除 PPO 更新。
-- **物理模型**：闭链机构、气弹簧、反馈 PD、力矩限幅与实测执行器响应。
-- **域随机化**：质量、重心、执行器参数、地面材料、观测噪声与通信时延。
-- **训练工具**：TensorBoard、完整学习状态检查点，以及支持暂停、继续和保存退出的终端控制台。
-- **部署导出**：确定性 ONNX actor、接口定义和输入输出校验向量。
+### 2. Isaac Sim (PhysX) 1 ms 传统控制基线
+- 演示视频：[r4-isaacsim-dynamic051-full-demo.mp4](https://github.com/HAN011/wheelleg-classical-control/blob/baseline/r4-classical-isaacsim-dynamic051-tuck-pd/r4-isaacsim-dynamic051-full-demo.mp4)（所在分支：`baseline/r4-classical-isaacsim-dynamic051-tuck-pd`）
+- 展示内容：站立与云台跟随、直线前进/倒车、原地转向、腿长升降、前后向跳跃与落地、原地/平动/蹲起小陀螺与退出、复位启动与 20 cm 登阶站稳。
 
-## 网络架构
+---
 
-采用非对称 Actor–Critic。两个网络使用独立 MLP，隐藏层为 **256 / 128 / 64**，激活函数为 **ELU**。
+## 仓库分支说明
 
-```text
-Actor     35 → 256 → 128 → 64 → 6
-Critic    78 → 256 → 128 → 64 → 1
-```
+| 分支 | 仿真平台 | 核心内容 |
+| --- | --- | --- |
+| `integration/r4-classical-mujoco` | MuJoCo | `tools/r4_mujoco/` 完整控制器、模型资产、交互入口与评测脚本，根目录附 `r4-integrated-function-demo.mp4` |
+| `baseline/r4-classical-isaacsim-dynamic051-tuck-pd` | Isaac Sim (PhysX) | `tools/r4_isaacsim_dynamic051_tuck_pd/` 控制器叠层（1 ms PhysX 接线与空中收腿 PD 切换），根目录附 `r4-isaacsim-dynamic051-full-demo.mp4` |
 
-Actor 使用单帧传感器观测和上一帧动作。训练时采样对角高斯动作，部署时输出均值；无循环网络、无帧堆叠、无运行均值方差归一化，输出层为线性层。
+---
 
-| Actor 输入索引 | 内容 |
-| --- | --- |
-| 0–2 | 车体系速度命令 `[vx, 0, yaw_rate]` |
-| 3 | 站高命令，乘 5 |
-| 4–6 | 车体系角速度，乘 0.5 |
-| 7–9 | 车体系单位重力方向 |
-| 10–15 | 相对名义关节位置，腿角包裹至 ±π，轮位置置零 |
-| 16–21 | 关节输出侧速度，乘 0.1 |
-| 22–27 | 上一策略帧裁剪后的动作 |
-| 28–34 | 命令上下文 |
+## 控制架构与核心特性
 
-Critic 在训练中额外使用真实速度、高度、执行器增益与力矩、信号年龄、接触和物理参数。Critic 不参与实车推理。
+### 1. 1 ms LQR + 闭链 VMC
+- **控制节拍**：物理积分、PC 反馈与 LQR 状态反馈均以 **1 ms（1000 Hz）** 同步更新；Isaac Sim 下采用 TGS 24/6 求解器。
+- **全身协调控制**：基于 R4 URDF 重算的随腿长变增益 LQR，配合五连杆闭链 VMC 逆解算、气弹簧非线性力补偿及四腿轴力矩输出。
+- **轮侧与速度规划**：使用轮编码器位移反馈与 0.30 m/s² 速度斜坡，保留执行器响应、通信延迟及力矩限幅保护。
 
-ONNX 接口为 `obs: float32[batch, 35] → actions: float32[batch, 6]`。策略轴序为 `[左髋, 左膝驱动, 右髋, 右膝驱动, 左轮, 右轮]`，膝驱动轴角与机构内部膝夹角分别处理。
+### 2. 云台跟随与小陀螺规划退出
+- **跟随模式**：底盘前向自动对齐云台测量的世界航向。
+- **90 rpm 小陀螺**：支持原地旋转、旋转中平动以及旋转中腿长蹲起。
+- **规划退出**：退出小陀螺时，根据当前底盘航向与角速度实时规划最优制动轨迹，对齐云台锁定航向后无冲击恢复平动。
 
-## 软件环境
+### 3. 跳跃与 20 cm 接触式登阶
+- **跳跃控制**：180 ms 预蹲斜坡至 19.6 cm，蹬地伸展目标 34.2–35.3 cm；蹬地与空中收腿采用双层腿长 PD（Isaac Sim 空中收腿到达 19.39 cm 目标后切回普通腿长 PD 并锁存），着地后交回 LQR 稳定恢复。
+- **20 cm 登阶**：由测距与轮载接触门控驱动，依次执行 **28° 后摆接触** → **84 ms + 64 ms 两段 PD 收腿越过台阶前缘** → **台面承重后 LQR 接手起身站稳**。
 
-已验证的软件环境：
+---
 
-| 组件 | 版本 |
-| --- | --- |
-| Python | 3.12 |
-| Isaac Sim | 6.0.0.1 |
-| Isaac Lab | 6.1.14 |
-| PyTorch | 2.11.0+cu128 |
+## 快速开始（MuJoCo 基线）
 
-使用配置好的 Isaac Sim / Isaac Lab Python 环境，在仓库根目录安装：
+切换至 `integration/r4-classical-mujoco` 分支后，在 `tools/r4_mujoco/` 目录下准备环境并校验资产：
 
 ```bash
-python -m pip install -e .
+cd tools/r4_mujoco
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements-lock.txt
+sha256sum --quiet -c ASSETS.sha256
+bash launch_play.sh
 ```
 
-仿真和学习依赖由该环境提供；本项目安装不会替换其 Isaac、PyTorch 或 CUDA 包。
+### 交互控制按键
+- `P`：启动控制（双轮站稳后可执行其他动作）
+- `W` / `S`：前进 / 后退
+- `A` / `D`：跟随模式下控制云台偏航；小陀螺模式下控制平动方向
+- `E` / `Q`：调整目标腿长（站高）
+- `J`：触发跳跃
+- `F`：开启 / 规划退出 90 rpm 小陀螺
+- `C`：在当前车头方向放置 20 cm 台阶并启动登阶（启动时加 `--legacy-step` 可测试 2 cm 台阶）
+- `Space`：取消登阶
+- `R`：复位仿真
 
-## 训练
-
-训练入口为 `scripts/train_chassis.py`，训练内容由 `configs/` 中的 JSON 配置指定。
-
-| 配置 | 数值 |
-| --- | --- |
-| 并行环境 | 4096 |
-| 每次更新采样 | 每环境 24 帧 |
-| PPO | 5 epochs / 4 minibatches |
-| 学习率 | adaptive，初值 1e-4 |
-| KL 目标 / PPO clip | 0.01 / 0.2 |
-| γ / λ | 0.99 / 0.95 |
-| entropy / value loss 系数 | 0.005 / 4 |
-| 策略频率 | 50 Hz |
-| 物理与反馈 PD | 200 Hz，4 个子步 |
-| 求解器 | TGS，12 / 6 |
-
-查看训练入口参数：
-
+### 固定工况评测脚本（`tools/r4_mujoco/`）
 ```bash
-python scripts/train_chassis.py --help
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -B evaluate_climb20.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -B evaluate_jump_baseline.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -B evaluate_spin90.py
 ```
 
-训练启动参数包含课程配置、运行目录、检查点和预算账本。已配置的训练主机使用 `v7ctl` 管理这些参数，并在启动过程中核对配置、资产与学习状态：
+---
 
-`pip install -e .` 不会安装 `v7ctl` 快捷命令。新环境可在仓库根目录运行 `python tools/v7ctl.py --help`，并将下文的 `v7ctl` 替换为 `python tools/v7ctl.py`；主机运行配置通过 `--config /path/to/config.json` 指定，默认读取 `~/.config/v7ctl/config.json`。
+## Isaac Sim (PhysX) 基线说明
 
-```bash
-v7ctl plan       # Show the bound training command
-v7ctl start      # Start or continue training
-v7ctl status     # Show progress and checkpoints
-v7ctl pause      # Save and pause at an update boundary
-v7ctl resume     # Resume the resident worker
-v7ctl stop       # Save and exit
-v7ctl logs -f    # Follow the training log
-```
-
-直接运行 `v7ctl` 打开终端面板：`p` 暂停、`r` 继续、`s` 保存退出、`q` 退出面板。实现位于 `tools/v7ctl.py`，主机配置位于 `~/.config/v7ctl/config.json`。
-
-驻留暂停保留仿真场景；保存退出后恢复网络、优化器、随机数状态和训练进度，并重新初始化物理回合。TensorBoard event 写入对应运行目录。
-
-## 评测与导出
-
-`scripts/evaluate_flat_policy.py` 使用固定检查点和评测协议，覆盖固定工况、停走换向、恢复接管与 rough 地形：
-
-```bash
-python scripts/evaluate_flat_policy.py --help
-```
-
-评测绑定模型、训练配置、资产 manifest、控制参数和场景设置，输出回合记录及汇总指标。
-
-导出 ONNX 与部署接口：
-
-```bash
-python scripts/export_chassis_candidate.py \
-  --checkpoint /path/to/run/model_final.pt \
-  --output /path/to/new_bundle
-```
-
-父运行目录中的 checkpoint seal、训练配置、资产和冻结源码需要一并保留；导出目标目录应为新目录。部署包附带观测与动作定义、校验值及数值校验工具。
-
-## 部署接口
-
-策略以 **50 Hz** 更新目标，实车反馈 PD 以 **1000 Hz** 使用最新传感器数据计算力矩。
-
-- 腿动作裁剪至 ±3，经 0.25 rad 比例和名义位置解码；同侧双轴成对选圈，使用 `paired_branch107_v1`。
-- 轮动作裁剪至 ±9，经 10 rad/s 比例生成轮侧速度目标。
-- 腿反馈参数为 Kp=160、Kd=2.5，输出侧力矩限幅 ±40 N·m；轮速度反馈增益为 0.6，轮侧力矩限幅 ±4.5 N·m。
-- ONNX 输出动作目标；反馈 PD、航向外环和自起状态机由部署控制器执行。
-
-## 项目结构
-
-```text
-src/
-├── wheeled_tasks/chassis/    # Observations, rewards, terrain and recovery
-├── wheeled_tasks/agents/     # PPO configuration
-└── wheeled_algo/            # Rollout, checkpoints, export and control
-configs/                    # Current configuration and calibration inputs
-scripts/                    # Training, evaluation and export
-tools/                      # Training CLI and geometry support
-tests/                      # Current control and training-interface checks
-references/                 # Pinned dependencies and license notices
-```
-
-模型资产以配置中的 `asset_directory` 和 manifest 为准。训练日志、检查点、临时诊断和对接材料存放在运行或交付目录。
+`baseline/r4-classical-isaacsim-dynamic051-tuck-pd` 分支提供与冻结运行环境对应的控制器叠层源码（`tools/r4_isaacsim_dynamic051_tuck_pd/`）：
+- `frozen_control.py`：1 ms LQR、状态机、小陀螺规划退出与 20 cm 登阶控制逻辑
+- `leg_length_pd.py`：空中收腿双层 PD 与到达 19.39 cm 目标后的增益切换锁存
+- `physx_control.py`：Isaac Sim PhysX 1 ms 积分与反馈闭环接线（底盘动摩擦 0.51、静摩擦 1.0，TGS 24/6）
+- `BASELINE_SOURCE.json`：基线 ID（`csl-r4-isaacsim-classical-1ms-dynamic051-tuck-pd-20261207`）与冻结清单 SHA-256 绑定信息
