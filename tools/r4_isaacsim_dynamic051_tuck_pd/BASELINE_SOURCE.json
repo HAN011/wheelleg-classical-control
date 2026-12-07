@@ -1,0 +1,13 @@
+{
+  "baseline_id": "csl-r4-isaacsim-classical-1ms-dynamic051-tuck-pd-20261207",
+  "overlay": true,
+  "parent_source_commit": "ac58135c67b33c38de26aa1b98836f0309a6b541",
+  "frozen_source_manifest_sha256": "2a3ced2bd0668f2eb02af4cf633dcb5fe7644b19638b5a3e4f2c164aaf4fe446",
+  "frozen_baseline_manifest_sha256": "a07e17e1559efd100613ac53c99c445339dee6948d1265d4be4e12cb6c952028",
+  "authoritative_frozen_directory": "/home/ccczorange/Desktop/wheelleg_rl/csl_r4_isaacsim_dynamic051_jump_tuck_pd.5xtcuiRR",
+  "files": {
+    "frozen_control.py": "2cf1a3bca5e16bf4bb7bfd47dd6a28cf92350e67a67d5f6586a6f7f3b034701f",
+    "leg_length_pd.py": "3f2ea4221e15c0cd9d0682789540b17ff724c8bb77a36773c2c2ac2d27a7ce01",
+    "physx_control.py": "ee8b954112336cfc74ef3fe813f9dadca4bfebbc3dc8c5c337ac353dd7ea6e00"
+  }
+}
