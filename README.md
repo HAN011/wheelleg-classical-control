@@ -1,3 +1,5 @@
+
+
 # R4 轮腿底盘传统控制基线（Classical Control）
 
 本仓库存放轮腿机器人 **R4** 的传统控制基线实现与演示视频，涵盖 **MuJoCo** 与 **Isaac Sim (PhysX)** 两个仿真平台的 **1 ms（1000 Hz）闭环控制器**，支持平地行驶、云台跟随、90 rpm 小陀螺及规划退出、双层腿长跳跃与 20 cm 接触式登阶。
@@ -11,6 +13,7 @@
 ### 2. Isaac Sim (PhysX) 1 ms 传统控制基线
 - 演示视频：[r4-isaacsim-dynamic051-full-demo.mp4](https://github.com/HAN011/wheelleg-classical-control/blob/baseline/r4-classical-isaacsim-dynamic051-tuck-pd/r4-isaacsim-dynamic051-full-demo.mp4)（所在分支：`baseline/r4-classical-isaacsim-dynamic051-tuck-pd`）
 - 展示内容：站立与云台跟随、直线前进/倒车、原地转向、腿长升降、前后向跳跃与落地、原地/平动/蹲起小陀螺与退出、复位启动与 20 cm 登阶站稳。
+
 
 ---
 
