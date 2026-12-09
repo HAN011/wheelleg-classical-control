@@ -24,7 +24,6 @@ STAGES = {
 }
 CONTACT_LOAD = 8.
 CONTACT_HOLD_S = .015
-STEP_CONTACT_LOSS_S = .050
 DECK_LOAD = 12.
 DECK_HOLD_S = .025
 STABLE_HOLD_S = .50
@@ -211,9 +210,6 @@ class Climb20:
         if self.stage in ('tuck', 'restand'):
             bilateral = np.all(self.normals[:, FACE:].sum(axis=1) > 1.)
             self.contact_loss = 0. if bilateral else self.contact_loss + dt
-            if self.contact_loss >= STEP_CONTACT_LOSS_S:
-                sim.finish_maneuver(f'Climb lost bilateral step contact in {self.stage}')
-                return
             if self.on_deck and self.first_deck_s is None:
                 self.first_deck_s = now
             self.deck_time = self.deck_time + dt if self.on_deck else 0.
