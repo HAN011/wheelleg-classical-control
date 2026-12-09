@@ -1,0 +1,114 @@
+{
+  "schema": "r4-classical-effort-v3",
+  "identity": {
+    "onnx_sha256": "fcd97a5b73a46c661f7873a23ae08f3cba19bf03bfbeece7521bb06c09fba698",
+    "gains_sha256": "cf0bbdaf94c82ab9b91b1678aac752150d50cb45bba62713ab48675d66b66397",
+    "wheel_signs_sha256": "4168c9723b0d3efcbf56089ff12447c2675ea1545fe64512c09057a1c8c57a95",
+    "parent_baseline_manifest_sha256": "6e9ec89283ab3af1dedeeab704ba602632288339dcca730cabb8375d5bde80af"
+  },
+  "input": {
+    "name": "obs",
+    "dtype": "float32",
+    "shape": [
+      "batch",
+      40
+    ],
+    "layout": {
+      "state_error": 10,
+      "leg_length_m": 2,
+      "leg_jacobian": 8,
+      "leg_xz_m": 4,
+      "radial_force_n": 2,
+      "split_nm": 1,
+      "spring_compensation_nm": 4,
+      "wheel_override_or_trim_nm": 2,
+      "gain_id": 1,
+      "wheel_override": 1,
+      "leg_lqr_delta_nm": 2,
+      "longitudinal_force_n": 2,
+      "moment_mix": 1
+    },
+    "normalization": null,
+    "state_error_order": [
+      "position",
+      "forward_speed",
+      "yaw",
+      "yaw_rate",
+      "left_swing",
+      "left_swing_rate",
+      "right_swing",
+      "right_swing_rate",
+      "pitch",
+      "pitch_rate"
+    ],
+    "state_error_units": [
+      "m",
+      "m/s",
+      "rad",
+      "rad/s",
+      "rad",
+      "rad/s",
+      "rad",
+      "rad/s",
+      "rad",
+      "rad/s"
+    ],
+    "array_order": "left then right, row-major; jacobian axes side, x/z, joint 1/2",
+    "gain_id": {
+      "normal": 0,
+      "climb": 1,
+      "spin": 2,
+      "fly": 3
+    },
+    "wheel_override": {
+      "0": "add wheel data before clipping and signing",
+      "1": "wheel data is an already signed effort override"
+    }
+  },
+  "output": {
+    "name": "actions",
+    "dtype": "float32",
+    "shape": [
+      "batch",
+      6
+    ],
+    "semantics": "leg joint effort capped at \u00b135 N m and pre-actuator-limit wheel effort in N m",
+    "joint_order": [
+      "L_joint1",
+      "LL_joint1",
+      "R_joint1",
+      "RR_joint1",
+      "L_joint3",
+      "R_joint3"
+    ],
+    "policy_from_control": [
+      0,
+      1,
+      3,
+      4,
+      2,
+      5
+    ],
+    "control_from_policy": [
+      0,
+      1,
+      4,
+      2,
+      3,
+      5
+    ]
+  },
+  "constants": {
+    "pre_sign_wheel_cap_nm": 5.0,
+    "leg_joint_effort_limit_nm": 35.0
+  },
+  "feedback_hz": 1000,
+  "host": [
+    "drive, jump, spin and climb state machines and reference history",
+    "state errors and airborne masks, VMC geometry and validity guard",
+    "radial force, jump air-tuck PD latch, split correction history and spring compensation",
+    "short-tuck PD and spin-exit corrections to the scheduled LQR channels",
+    "spin wheel PI trim and anti-windup, wheel overrides, actuator limits and transport, gimbal control"
+  ],
+  "deployment_scope": "R4 classical body efforts in Isaac Sim; dedicated classical effort ABI"
+}

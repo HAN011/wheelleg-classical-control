@@ -1,0 +1,21 @@
+{
+  "cases": 4096,
+  "gain_modes": [
+    "normal",
+    "climb",
+    "spin",
+    "fly"
+  ],
+  "wheel_override_cases": 2048,
+  "max_error_nm": 1.0601688401834508e-05,
+  "onnx_sha256": "fcd97a5b73a46c661f7873a23ae08f3cba19bf03bfbeece7521bb06c09fba698",
+  "onnx_provider": [
+    "CPUExecutionProvider"
+  ],
+  "nonfinite_input_rejected": true,
+  "nonfinite_output_rejected": true,
+  "leg_joint_effort_limit_nm": 35.0,
+  "saturated_leg_values": 5171,
+  "batch1_median_us": 16.916,
+  "batch1_p99_us": 21.83524
+}
