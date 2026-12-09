@@ -1,9 +1,9 @@
 {
-  "reach_dist": 0.65,
+  "reach_dist": 1.0,
   "detect_gap": 0.52,
   "detect_speed": 0.28,
   "contact_speed": 0.153,
-  "contact_length": 0.3525,
+  "contact_length": 0.365,
   "contact_swing_deg": 28.0,
   "contact_s": 0.55,
   "tuck_speed": 0.4,
